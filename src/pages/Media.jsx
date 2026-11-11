@@ -10,7 +10,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 // Dates are read from the ISO string directly to avoid timezone shifts
 function formatDay(iso) {
   const [, m, d] = iso.split('-').map(Number)
-  return `${MONTHS[m - 1]} ${d}`
+  return d ? `${MONTHS[m - 1]} ${d}` : MONTHS[m - 1]
 }
 
 // The books sheet records NYPL authors as "Last, First"
