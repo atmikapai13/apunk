@@ -87,6 +87,13 @@
   display: none;
 }
 
+/* "New!" after a freshly added piece */
+.newTag {
+  font-size: var(--text-reading);
+  font-weight: 600;
+  color: var(--text);
+}
+
 .annotation {
   display: block;
   padding-left: 20px;

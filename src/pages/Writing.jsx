@@ -46,6 +46,16 @@ const CATEGORY_TREE = [
   { label: 'Mentions', children: [{ label: '', category: 'Mentions' }, { label: 'Keeping It Urban Summit (2026)', category: 'Keeping It Urban Summit' }] },
 ]
 
+// "New!" shows on entries marked "new": true in writings.json, and drops off by itself 3 months after the
+// publication date. It's checked in the visitor's browser, so it disappears without a rebuild.
+function isNew(w) {
+  if (!w.new) return false
+  const expires = new Date(w.date)
+  if (isNaN(expires)) return false
+  expires.setMonth(expires.getMonth() + 3)
+  return new Date() < expires
+}
+
 function EntryLink({ item, isExternal, className, onClick, children }) {
   return isExternal
     ? <a href={item.source} target="_blank" rel="noreferrer" className={className} onClick={onClick}>{children}</a>
@@ -98,6 +108,7 @@ function CategoryNode({ node, depth }) {
                     />
                     {main}
                   </EntryLink>
+                  {isNew(w) && <span className={styles.newTag}> New!</span>}
                   {annotations.map((a, i) => <div key={i} className={styles.annotation}>— {a}</div>)}
                 </li>
               )
@@ -114,7 +125,7 @@ function WritingIndex() {
       <MobileHeader page="writing" />
       {CATEGORY_TREE.map(node => <CategoryNode key={node.label} node={node} depth={0} />)}
       <p className={styles.inspired}>
-        Here's what's <Link to="/media">inspired me</Link> this year.
+        Here's what <Link to="/media">inspired me</Link> this year.
       </p>
     </div>
   )

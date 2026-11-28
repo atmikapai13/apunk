@@ -75,7 +75,7 @@ export default function Media() {
           I've given my <a href="https://instinct.com/" target="_blank" rel="noreferrer">Instinct agent</a> access to my New York Public Library, Brooklyn Public Library, and AMC accounts, and every month it pulls my activity. I also share articles with it, and it keeps a running log.
         </p>
         <p>
-          Here's an exhaustive list of my media consumption:
+          Here's a non-exhaustive list of my media consumption:
         </p>
       </StickyBand>
       {years.map(year => (
