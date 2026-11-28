@@ -1,34 +1,11 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import styles from './Home.module.css'
 import atmika from '../assets/atmika.png'
 import StickyBand from '../components/StickyBand'
-import Accordion from '../components/Accordion'
 import AccordionGroup from '../components/AccordionGroup'
 import EventsCalendar from '../components/EventsCalendar'
 import INFLUENCES from '../data/sidebar-influences.json'
-
-const ONGOINGS = [
-  { title: 'NYC Eats', href: 'https://nyceats.live/' },
-  { title: 'The Periphery Center', href: 'https://peripherycenter.com/' }
-]
-
-function OngoingList({ items }) {
-  return (
-    <div className={styles.ongoingList}>
-      {items.map(({ title, href }) => (
-        <div key={title} className={styles.projectItem}>
-          <a href={href} target="_blank" rel="noreferrer">
-            <span className={styles.projectContent}>
-              <ArrowUpRight size={14} strokeWidth={2.1} />{title}
-            </span>
-          </a>
-        </div>
-      ))}
-    </div>
-  )
-}
 
 /* heart animation — commented out
 function makeHeartPath() { ... }
@@ -65,12 +42,6 @@ export default function Home() {
         <AccordionGroup id="home">
           <div className={styles.accordions}>
             <EventsCalendar />
-
-            <div id="projects">
-              <Accordion id="recent-works" title="Recent works">
-                <OngoingList items={ONGOINGS} />
-              </Accordion>
-            </div>
           </div>
         </AccordionGroup>
       </main>

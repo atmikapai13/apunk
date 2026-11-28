@@ -7,9 +7,11 @@ import styles from './Media.module.css'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-// Dates are read from the ISO string directly to avoid timezone shifts
+// Dates are read from the ISO string directly to avoid timezone shifts.
+// A year-only date ("2025") files the entry under that year with no day shown; a month-only one ("2025-03") shows just the month.
 function formatDay(iso) {
   const [, m, d] = iso.split('-').map(Number)
+  if (!m) return ''
   return d ? `${MONTHS[m - 1]} ${d}` : MONTHS[m - 1]
 }
 
@@ -19,21 +21,38 @@ function formatAuthor(author) {
   return first ? `${first} ${last}` : author
 }
 
-// Groups entries by year, newest year first. Entries without a date (books on loan right now) belong to this year.
+// Articles published in an earlier year than I read them say so: "written October 2025"
+const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+function writtenNote({ date, year }) {
+  if (!date || !year || date.slice(0, 4) === year) return null
+  const [y, m] = date.split('-').map(Number)
+  return m ? `${FULL_MONTHS[m - 1]} ${y}` : String(y)
+}
+
+// Groups entries by year, newest year first. Articles carry the year I read them (`year`); everything else goes by
+// its date. Entries with neither (books on loan right now) belong to this year.
 function groupByYear(entries) {
   const thisYear = String(new Date().getFullYear())
   const years = {}
   for (const entry of entries) {
-    const year = entry.date ? entry.date.slice(0, 4) : thisYear
+    const year = entry.year || (entry.date ? entry.date.slice(0, 4) : thisYear)
     ;(years[year] ||= []).push(entry)
   }
   return years
 }
 
-function Entry({ date, children }) {
+// The list shows the month only, once at the first entry of each month. Entries without a month (undated loans, year-only dates) show nothing.
+function monthLabel(list, i) {
+  const month = list[i].date?.slice(0, 7)
+  const prev = i > 0 ? list[i - 1].date?.slice(0, 7) : undefined
+  return month && month !== prev ? month : null
+}
+
+// showDate={false} drops the date column entirely (books and articles list no dates)
+function Entry({ date, showDate = true, children }) {
   return (
     <li className={styles.entry}>
-      <span className={styles.date}>{date ? formatDay(date) : ''}</span>
+      {showDate && <span className={styles.date}>{date ? formatDay(date) : ''}</span>}
       <span className={styles.body}>{children}</span>
     </li>
   )
@@ -53,10 +72,10 @@ export default function Media() {
           I'm experimenting with something new here, availed by consumer agents and coding on the fly.
         </p>
         <p>
-          I've given my <a href="https://instinct.com/" target="_blank" rel="noreferrer">Instinct agent</a> access to my New York Public Library, Brooklyn Public Library, and AMC accounts, and every week it pulls my activity. I also share articles with it, and it keeps a running log.
+          I've given my <a href="https://instinct.com/" target="_blank" rel="noreferrer">Instinct agent</a> access to my New York Public Library, Brooklyn Public Library, and AMC accounts, and every month it pulls my activity. I also share articles with it, and it keeps a running log.
         </p>
         <p>
-          Here's a non-exhaustive list of my media consumptions:
+          Here's an exhaustive list of my media consumption:
         </p>
       </StickyBand>
       {years.map(year => (
@@ -67,8 +86,8 @@ export default function Media() {
             <section className={styles.group}>
               <h3 className={styles.groupHeading}>Films</h3>
               <ul className={styles.list}>
-                {filmsByYear[year].map(m => (
-                  <Entry key={m.title + m.date} date={m.date}>
+                {filmsByYear[year].map((m, i, list) => (
+                  <Entry key={m.title + m.date} date={monthLabel(list, i)}>
                     {m.title}
                     {m.theater && <span className={styles.meta}>, {m.theater}</span>}
                     {m.festival && <span className={styles.meta}> ({m.festival})</span>}
@@ -83,9 +102,9 @@ export default function Media() {
               <h3 className={styles.groupHeading}>Books</h3>
               <ul className={styles.list}>
                 {booksByYear[year].map(b => (
-                  <Entry key={b.title + (b.date || '')} date={b.date}>
+                  <Entry key={b.title + (b.date || '')} showDate={false}>
                     {b.title}
-                    {b.author && <span className={styles.meta}> by {formatAuthor(b.author)}</span>}
+                    {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
                   </Entry>
                 ))}
               </ul>
@@ -97,15 +116,17 @@ export default function Media() {
               <h3 className={styles.groupHeading}>Articles</h3>
               <ul className={styles.list}>
                 {articlesByYear[year].map(a => (
-                  <Entry key={a.url} date={a.date}>
-                    <a href={a.url} target="_blank" rel="noreferrer" className={styles.link}>
-                      {a.title}
+                  <Entry key={a.url} showDate={false}>
+                    {/* title and byline share one link, so hovering either highlights both */}
+                    <a href={a.url} target="_blank" rel="noreferrer" className={styles.articleLink}>
+                      <span className={styles.articleTitle}>{a.title}</span>
+                      <span className={styles.byline}>
+                        {a.author && <>by {a.author}</>}
+                        {a.author && a.source && ' · '}
+                        {a.source}
+                        {writtenNote(a) && <> · written {writtenNote(a)}</>}
+                      </span>
                     </a>
-                    <span className={styles.byline}>
-                      {a.author && <>by {a.author}</>}
-                      {a.author && a.source && ' · '}
-                      {a.source}
-                    </span>
                   </Entry>
                 ))}
               </ul>

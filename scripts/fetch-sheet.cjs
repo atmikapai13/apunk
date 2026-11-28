@@ -46,17 +46,18 @@ const TABS = [
   {
     tab: 'Articles',
     file: 'articles.json',
-    columns: ['article name', 'url', 'publication', 'published date', 'author'],
-    toRecord: ([title, url, publication, date, author]) => ({
+    columns: ['article name', 'url', 'publication', 'published date', 'author', 'encountered year'],
+    toRecord: ([title, url, publication, date, author, year]) => ({
       title: title || (url && titleFromUrl(url)),
       author: author || undefined,
       url,
       source: publication || (url && hostOf(url)), // publication; defaults to the site's domain
-      date: date || undefined, // undated rows count as this year
+      date: date || undefined, // published date: "2025-10-28", "2020-03" or "2020"
+      year: year || (date && date.slice(0, 4)) || undefined, // the year I read it, which sets where it's listed; rows with neither count as this year
     }),
     required: ['title', 'url'],
-    // undated first, then newest first
-    sort: (a, b) => (!a.date - !b.date) * -1 || (b.date || '').localeCompare(a.date || ''),
+    // newest encountered year first; within a year, newest published first, undated last
+    sort: (a, b) => (b.year || '').localeCompare(a.year || '') || (!a.date - !b.date) || (b.date || '').localeCompare(a.date || ''),
   },
 ]
 
@@ -102,8 +103,26 @@ async function fetchTab({ tab, file, columns, toRecord, required, sort }) {
   console.log(`${file} written: ${records.length} rows`)
 }
 
-for (const config of TABS) {
+// "Last updated by my agent" is the newest date the agent has logged in the sheet (a film watched, a book checked out,
+// an article published), capped at today. It's read from the JSON files, so a tab that failed to download still counts.
+// generate-activity.cjs runs first and writes the "me" date; this only sets "agent".
+function writeAgentLastUpdated() {
+  const today = new Date().toISOString().slice(0, 10)
+  const dates = TABS.flatMap(({ file }) => {
+    try { return JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8')).map(r => r.date) }
+    catch { return [] }
+  }).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d <= today)
+  if (dates.length === 0) return
+  const agent = dates.sort().pop()
+  const lastUpdatedPath = path.join(dataDir, 'lastUpdated.json')
+  let lastUpdated = {}
+  try { lastUpdated = JSON.parse(fs.readFileSync(lastUpdatedPath, 'utf8')) } catch {}
+  fs.writeFileSync(lastUpdatedPath, JSON.stringify({ ...lastUpdated, agent }, null, 2))
+  console.log(`Last updated by agent: ${agent}`)
+}
+
+Promise.all(TABS.map(config =>
   fetchTab(config).catch(err => {
     console.log(`Could not fetch "${config.tab}" (${err.message}), keeping existing ${config.file}`)
   })
-}
+)).then(writeAgentLastUpdated)
