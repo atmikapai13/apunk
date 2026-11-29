@@ -19,13 +19,49 @@
   margin-bottom: 40px;
 }
 
-.yearHeading {
+/* Years sit side by side; the selected one is large, the rest stay small */
+.yearTabs {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.yearTab {
   composes: headingSection from '../styles/typography.module.css';
-  text-align: right;
+}
+
+.yearTabs .yearTab {
+  background: none;
+  border: 0;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+  font-size: var(--text-reading);
+  color: var(--muted-text);
+}
+
+.yearTabs .yearTab:hover {
+  color: var(--link);
+}
+
+.yearTabs .yearTabActive,
+.yearTabs .yearTabActive:hover {
+  font-size: var(--text-headline);
+  letter-spacing: -0.05em;
+  color: var(--text);
 }
 
 .group {
   margin-top: 5px;
+}
+
+/* more room above the Books and Articles sub-titles (desktop; mobile sets its own heading margins below) */
+@media (min-width: 901px) {
+  .group + .group {
+    margin-top: 28px;
+  }
 }
 
 .groupHeading {
@@ -90,9 +126,9 @@
 }
 
 @media (max-width: 900px) {
-  .yearHeading {
+  .yearTabs .yearTabActive,
+  .yearTabs .yearTabActive:hover {
     font-size: var(--text-lg);
-    margin-bottom: 12px;
   }
 
   /* Same hierarchy as the Writing page: two classes beat the composed typography class (headingSub is 1.8rem) */

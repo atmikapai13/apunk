@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import StickyBand from '../components/StickyBand'
 import MobileHeader from '../components/MobileHeader'
 import movies from '../data/movies.json'
@@ -64,6 +65,8 @@ export default function Media() {
   const articlesByYear = groupByYear(articles)
   const years = [...new Set([...Object.keys(filmsByYear), ...Object.keys(booksByYear), ...Object.keys(articlesByYear)])].sort().reverse()
 
+  const [selected, setSelected] = useState(years[0])
+
   return (
     <div className={styles.center}>
       <MobileHeader page="media" />
@@ -78,9 +81,21 @@ export default function Media() {
           Here's a non-exhaustive list of my media consumption:
         </p>
       </StickyBand>
-      {years.map(year => (
+      <nav className={styles.yearTabs} aria-label="Year">
+        {years.map(year => (
+          <button
+            key={year}
+            type="button"
+            className={`${styles.yearTab} ${year === selected ? styles.yearTabActive : ''}`}
+            aria-pressed={year === selected}
+            onClick={() => setSelected(year)}
+          >
+            {year}
+          </button>
+        ))}
+      </nav>
+      {years.filter(year => year === selected).map(year => (
         <section key={year} className={styles.year}>
-          <h2 className={styles.yearHeading}>{year}</h2>
 
           {filmsByYear[year] && (
             <section className={styles.group}>
@@ -91,20 +106,6 @@ export default function Media() {
                     {m.title}
                     {m.theater && <span className={styles.meta}>, {m.theater}</span>}
                     {m.festival && <span className={styles.meta}> ({m.festival})</span>}
-                  </Entry>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {booksByYear[year] && (
-            <section className={styles.group}>
-              <h3 className={styles.groupHeading}>Books</h3>
-              <ul className={styles.list}>
-                {booksByYear[year].map(b => (
-                  <Entry key={b.title + (b.date || '')} showDate={false}>
-                    {b.title}
-                    {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
                   </Entry>
                 ))}
               </ul>
@@ -127,6 +128,20 @@ export default function Media() {
                         {writtenNote(a) && <> · written {writtenNote(a)}</>}
                       </span>
                     </a>
+                  </Entry>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {booksByYear[year] && (
+            <section className={styles.group}>
+              <h3 className={styles.groupHeading}>Books</h3>
+              <ul className={styles.list}>
+                {booksByYear[year].map(b => (
+                  <Entry key={b.title + (b.date || '')} showDate={false}>
+                    {b.title}
+                    {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
                   </Entry>
                 ))}
               </ul>
