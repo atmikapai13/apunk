@@ -30,8 +30,11 @@ export default function Contact() {
 
        = <a href="https://www.google.com/maps/contrib/118041312174586755892/reviews/@38.1141818,-114.9171383,4z/data=!3m1!4b1!4m3!8m2!3m1!1e1?entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noreferrer">Google Maps (Local Guide Level 6)</a>
       <br></br>
-      
+
       </p>
+      <a href="https://www.localguides-ranking.com/profile/862243/" target="_blank" rel="noopener" title="Google Local Guides Ranking - ap">
+        <img src="https://www.localguides-ranking.com/badge/862243/en/default.svg" alt="Google Local Guides Ranking Badge of ap" />
+      </a>
     </div>
   )
 }

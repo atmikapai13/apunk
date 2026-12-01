@@ -31,13 +31,14 @@ const TABS = [
   {
     tab: 'Borrowed books',
     file: 'books.json',
-    columns: ['library', 'title', 'author (as recorded)', 'checkout date', 'include'],
-    toRecord: ([library, title, author, date, include]) => ({
+    columns: ['library', 'title', 'author (as recorded)', 'checkout date', 'include', 'goodreads'],
+    toRecord: ([library, title, author, date, include, goodreads]) => ({
       include: /^yes$/i.test(include || ''),
       title,
       author: author || undefined,
       library: library || undefined,
       date: date || undefined, // current loans have no checkout date
+      goodreads: goodreads || undefined, // link to my Goodreads review; the title links there when set
     }),
     required: ['title', 'include'], // only rows marked Yes in the sheet's Include column
     // undated current loans first, then newest first

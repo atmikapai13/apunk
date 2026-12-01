@@ -140,8 +140,17 @@ export default function Media() {
               <ul className={styles.list}>
                 {booksByYear[year].map(b => (
                   <Entry key={b.title + (b.date || '')} showDate={false}>
-                    {b.title}
-                    {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
+                    {b.goodreads ? (
+                      <a href={b.goodreads} target="_blank" rel="noreferrer" className={styles.articleLink}>
+                        {b.title}
+                        {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
+                      </a>
+                    ) : (
+                      <>
+                        {b.title}
+                        {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
+                      </>
+                    )}
                   </Entry>
                 ))}
               </ul>

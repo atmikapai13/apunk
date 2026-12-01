@@ -1,5 +1,10 @@
 [
   {
+    "title": "Brave New World and Brave New World Revisited",
+    "author": "Aldous Huxley",
+    "library": "Brooklyn Public Library"
+  },
+  {
     "title": "Anna Karenina",
     "author": "Leo Tolstoy",
     "library": "NYPL",
@@ -9,25 +14,29 @@
     "title": "The Odyssey",
     "author": "Homer (Translation by Emily Wilson)",
     "library": "NYPL",
-    "date": "2026-08-11"
+    "date": "2026-08-11",
+    "goodreads": "https://www.goodreads.com/review/show/8893942945"
   },
   {
-    "title": "A return to love : reflections on the principles of a Course in miracles",
+    "title": "A Return to Love: Reflections on the Principles of a Course in Miracles",
     "author": "Williamson, Marianne",
     "library": "NYPL",
-    "date": "2026-08-05"
+    "date": "2026-08-05",
+    "goodreads": "https://www.goodreads.com/review/show/7712770044"
   },
   {
     "title": "Laughter in the Dark",
     "author": "Nabokov, Vladimir Vladimirovich",
     "library": "NYPL",
-    "date": "2026-07-18"
+    "date": "2026-07-18",
+    "goodreads": "https://www.goodreads.com/review/show/8938451083"
   },
   {
     "title": "Spring Torrents",
     "author": "Turgenev, Ivan Sergeevich",
     "library": "NYPL",
-    "date": "2026-07-18"
+    "date": "2026-07-18",
+    "goodreads": "https://www.goodreads.com/review/show/8788636087"
   },
   {
     "title": "What Art Does: An Unfinished Theory",
@@ -42,7 +51,35 @@
     "date": "2026-06-02"
   },
   {
-    "title": "Fodor's essential New Zealand",
+    "title": "Submission",
+    "author": "Michel Houellebecq",
+    "library": "Bought",
+    "date": "2026-05-05",
+    "goodreads": "https://www.goodreads.com/review/show/7712740433"
+  },
+  {
+    "title": "Famesick",
+    "author": "Lena Dunham",
+    "library": "Bought",
+    "date": "2026-05-01",
+    "goodreads": "https://www.goodreads.com/review/show/8718386621"
+  },
+  {
+    "title": "Jane Eyre",
+    "author": "Charlotte Bronte",
+    "library": "NYPL",
+    "date": "2025-05-05",
+    "goodreads": "https://www.goodreads.com/review/edit/10210"
+  },
+  {
+    "title": "Annihilation",
+    "author": "Michel Houellebecq",
+    "library": "Brooklyn Public Library",
+    "date": "2025-05-04",
+    "goodreads": "https://www.goodreads.com/review/show/7595264504"
+  },
+  {
+    "title": "Fodor's Essential New Zealand",
     "author": "Freeman, Stu",
     "library": "NYPL",
     "date": "2024-12-23"
@@ -51,12 +88,20 @@
     "title": "Madame Bovary",
     "author": "Flaubert, Gustave",
     "library": "NYPL",
-    "date": "2024-12-12"
+    "date": "2024-12-12",
+    "goodreads": "https://www.goodreads.com/review/show/7432615628"
   },
   {
-    "title": "The fountainhead",
+    "title": "The Fountainhead",
     "author": "Rand, Ayn",
     "library": "NYPL",
     "date": "2024-10-29"
+  },
+  {
+    "title": "Kohinoor: The Story of the World’s Most Infamous Diamond",
+    "author": "William Dalrymple",
+    "library": "Bought",
+    "date": "2024-07-18",
+    "goodreads": "https://www.goodreads.com/review/show/6626118162"
   }
 ]
