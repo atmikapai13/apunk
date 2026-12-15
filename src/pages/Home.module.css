@@ -116,7 +116,6 @@
 .influence a:hover {
   color: #0000EE;
   font-weight: 700;
-  font-style: italic;
 }
 
 @media (max-width: 900px) {
@@ -169,7 +168,7 @@
   margin-top: 28px;
 }
 
-/* looks like a link (grey, blue bold italic on hover) but isn't one */
+/* looks like a link (grey, blue bold and leaning left on hover) but isn't one */
 .hoverText {
   color: var(--muted-text);
   cursor: none;
@@ -179,6 +178,9 @@
   color: var(--link);
   font-weight: 600;
   font-style: italic;
+  display: inline-block; /* a skew needs a box */
+  transform: skewX(var(--tilt));
+  transform-origin: left center;
 }
 
 @media (max-width: 900px), (pointer: coarse) {

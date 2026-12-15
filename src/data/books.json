@@ -5,6 +5,13 @@
     "library": "Brooklyn Public Library"
   },
   {
+    "title": "Annihilation",
+    "author": "Jeff VanderMeer",
+    "library": "NYPL",
+    "date": "2026-11-01",
+    "goodreads": "https://www.goodreads.com/review/show/9146448107"
+  },
+  {
     "title": "Anna Karenina",
     "author": "Leo Tolstoy",
     "library": "NYPL",
@@ -26,14 +33,14 @@
   },
   {
     "title": "Laughter in the Dark",
-    "author": "Nabokov, Vladimir Vladimirovich",
+    "author": "Nabokov, Vladimir",
     "library": "NYPL",
     "date": "2026-07-18",
     "goodreads": "https://www.goodreads.com/review/show/8938451083"
   },
   {
     "title": "Spring Torrents",
-    "author": "Turgenev, Ivan Sergeevich",
+    "author": "Turgenev, Ivan",
     "library": "NYPL",
     "date": "2026-07-18",
     "goodreads": "https://www.goodreads.com/review/show/8788636087"
@@ -48,7 +55,8 @@
     "title": "Being Digital",
     "author": "Negroponte, Nicholas",
     "library": "NYPL",
-    "date": "2026-06-02"
+    "date": "2026-06-02",
+    "goodreads": "https://www.goodreads.com/review/show/9146518881"
   },
   {
     "title": "Submission",
@@ -63,6 +71,20 @@
     "library": "Bought",
     "date": "2026-05-01",
     "goodreads": "https://www.goodreads.com/review/show/8718386621"
+  },
+  {
+    "title": "Days and Nights in the Forest",
+    "author": "Sunil Gangopadhyay (Translation by Rani Ray)",
+    "library": "Bought",
+    "date": "2026-04-01",
+    "goodreads": "https://www.goodreads.com/review/show/8718394325"
+  },
+  {
+    "title": "Lolita",
+    "author": "Nabokov, Vladimir",
+    "library": "Bought",
+    "date": "2026-02-01",
+    "goodreads": "https://www.goodreads.com/review/show/1956827429"
   },
   {
     "title": "Jane Eyre",

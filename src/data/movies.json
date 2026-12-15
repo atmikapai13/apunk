@@ -1,8 +1,37 @@
 [
   {
+    "title": "Club Kid",
+    "date": "2026-12-05",
+    "theater": "AMC Empire"
+  },
+  {
+    "title": "Paper Tiger",
+    "date": "2026-12-02",
+    "theater": "AMC 34th St"
+  },
+  {
+    "title": "It's A Wonderful Life",
+    "date": "2026-12-02",
+    "theater": "At a church"
+  },
+  {
+    "title": "Bright Leaves",
+    "date": "2026-12-01",
+    "theater": "DVD"
+  },
+  {
+    "title": "Remake",
+    "date": "2026-12-01",
+    "theater": "Mubi"
+  },
+  {
     "title": "The Hunger Games: Sunrise on the Reaping",
     "date": "2026-11-26",
     "theater": "AMC Weston (Florida)"
+  },
+  {
+    "title": "Gone with the Wind",
+    "date": "2026-11-20"
   },
   {
     "title": "Wild Horse Nine",
@@ -11,17 +40,20 @@
   },
   {
     "title": "Manhattan by Numbers",
+    "notes": "Q&A with Actor John Wojda",
     "date": "2026-11-10",
     "theater": "Film Forum"
   },
   {
     "title": "The Draughtsman's Contract",
+    "notes": "Live musical accompaniement",
     "date": "2026-11-05",
     "theater": "Roxy NYC"
   },
   {
     "title": "Temple Grandin",
-    "date": "2026-10-30"
+    "date": "2026-10-30",
+    "theater": "In flight"
   },
   {
     "title": "Fjord",
@@ -34,7 +66,8 @@
     "theater": "AMC Empire"
   },
   {
-    "title": "MUSK Introduction with Director Alex Gibney",
+    "title": "MUSK",
+    "notes": "Introduction by Director Alex Gibney",
     "date": "2026-10-11",
     "theater": "AMC Lincoln Square"
   },
@@ -56,12 +89,12 @@
     "theater": "Alice Tully Hall"
   },
   {
-    "title": "THE WEIGHT + Special In-Person Q&A with Ethan Hawke",
+    "title": "The Weight",
     "date": "2026-09-18",
     "theater": "AMC Lincoln Square"
   },
   {
-    "title": "The Namesake – 20th Anniversary Screening",
+    "title": "The Namesake",
     "date": "2026-09-09",
     "theater": "Fort Greene Park"
   },
@@ -120,6 +153,7 @@
   },
   {
     "title": "Sherman's March",
+    "notes": "Q&A with Director Ross McElwee, led by Mira Nair",
     "date": "2026-07-09",
     "theater": "Film Forum"
   },
@@ -179,12 +213,12 @@
     "theater": "AMC Empire"
   },
   {
-    "title": "Dhurandhar The Revenge",
+    "title": "Dhurandhar:",
     "date": "2026-03-22",
     "theater": "AMC Empire"
   },
   {
-    "title": "Project Hail Mary - 70mm Early Access",
+    "title": "Project Hail Mary",
     "date": "2026-03-13",
     "theater": "AMC Lincoln Square"
   },
@@ -214,7 +248,7 @@
     "theater": "AMC Empire"
   },
   {
-    "title": "No Other Choice: Q&A with filmmaker Park Chan-wook",
+    "title": "No Other Choice",
     "date": "2025-12-04",
     "theater": "AMC Empire"
   },
@@ -224,17 +258,20 @@
     "theater": "AMC Empire"
   },
   {
-    "title": "Rental Family In-person Q&A with Brendan Fraser & Mari Yamamoto",
+    "title": "Rental Family",
+    "notes": "In-person Q&A with Brendan Fraser & Mari Yamamoto",
     "date": "2025-11-21",
     "theater": "AMC Lincoln Square"
   },
   {
-    "title": "The Running Man with Edgar Wright In-Person Q&A",
+    "title": "The Running Man",
+    "notes": "Edgar Wright In-Person Q&A",
     "date": "2025-11-13",
     "theater": "AMC Lincoln Square"
   },
   {
-    "title": "Sentimental Value: Q&A with director Joachim Trier and cast",
+    "title": "Sentimental Value",
+    "notes": "Q&A with director Joachim Trier and cast",
     "date": "2025-11-08",
     "theater": "AMC Lincoln Square"
   },

@@ -32,16 +32,25 @@
   line-height: var(--leading-loose);
 }
 
-.navLink:hover {
-  color: var(--link);
-  font-weight: 700;
-  font-style: italic;
+/* a sub-page of the link above it (Media sits under Writing) */
+.navSub {
+  padding-left: 12px;
 }
 
-.navActive {
+/* Hovering a link italicizes it; the current page is blue and bold but upright */
+.navLink:hover,
+.navActive,
+.navActive:hover {
   color: var(--link);
   font-weight: 700;
   font-style: italic;
+  transform: skewX(var(--tilt));
+  transform-origin: left center;
+}
+
+.navActive,
+.navActive:hover {
+  font-style: normal;
 }
 
 .mobileToggle {

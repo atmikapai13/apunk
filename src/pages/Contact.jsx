@@ -9,6 +9,8 @@ export default function Contact() {
       <div className={styles.contactPhotoWrap}>
         <img src={atmika} alt="Atmika Pai" className={styles.contactPhoto} />
       </div>
+      <div className={styles.body}>
+        <div className={styles.copy}>
       <p className={styles.contactText}>
         The beauty of living in New York City is that the density of people & ideas offers serendipitous encounters. 
         If you’re in NYC and want to chat, let's grab a coffee. If you prefer the virtual realm, book some time on my <a href="https://calendar.app.google/LgDoohMegwTQqQ3F9" target="_blank" rel="noreferrer">Google Calendar</a>.
@@ -19,7 +21,7 @@ export default function Contact() {
          = <a href="https://www.linkedin.com/in/atmikapai/" target="_blank" rel="noreferrer">LinkedIn</a>
       
       <br></br>
-        = <a href="https://x.com/ap131999" target="_blank" rel="noreferrer">Twitter</a>
+        = <a href="https://x.com/atmikapai" target="_blank" rel="noreferrer">Twitter</a>
       <br></br>
       
         = <a href="https://github.com/atmikapai13" target="_blank" rel="noreferrer">Github</a>
@@ -32,9 +34,11 @@ export default function Contact() {
       <br></br>
 
       </p>
-      <a href="https://www.localguides-ranking.com/profile/862243/" target="_blank" rel="noopener" title="Google Local Guides Ranking - ap">
+        </div>
+        <a className={styles.badge} href="https://www.localguides-ranking.com/profile/862243/" target="_blank" rel="noopener" title="Google Local Guides Ranking - ap">
         <img src="https://www.localguides-ranking.com/badge/862243/en/default.svg" alt="Google Local Guides Ranking Badge of ap" />
-      </a>
+        </a>
+      </div>
     </div>
   )
 }

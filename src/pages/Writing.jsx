@@ -42,7 +42,7 @@ function renderTitle(title) {
 const CATEGORY_TREE = [
   { label: 'Economics', children: [{ label: '', category: 'Econometrics' }, { label: 'Mapping the Bay', category: 'Mapping the Bay', italicPrefix: 'Series' }, { label: 'White Papers', category: 'Econometrics White Papers', singleLine: true, headingClassName: 'whitePapersHeading', sectionClassName: 'whitePapersSection' }] },
   { label: 'Spatial', children: [{ label: '', category: 'Cartography' }, { label: 'The New York Trilogy', category: 'The New York Trilogy', italicPrefix: 'Series' }, { label: 'Conferences', category: 'Cartography Conferences' }, { label: 'White Papers', category: 'Cartography White Papers', headingClassName: 'whitePapersHeading', sectionClassName: 'whitePapersSection' }, { label: 'Mentions', category: 'Cartography Mentions', headingClassName: 'whitePapersHeading', sectionClassName: 'whitePapersSection' }] },
-  { label: 'Arts & Culture', children: [{ label: '', category: 'Arts & Culture' }, { label: 'Philosophy', category: 'Philosophy' }, { label: 'Film', category: 'Film' }, { label: 'Literature', category: 'Literature' }] },
+  { label: 'Arts & Culture', children: [{ label: '', category: 'Arts & Culture' }, { label: 'Philosophy', category: 'Philosophy' }, { label: 'Film', category: 'Film' }, { label: 'Music', category: 'Music' }, { label: 'Literature', category: 'Literature' }] },
   { label: 'Mentions', children: [{ label: '', category: 'Mentions' }, { label: 'Keeping It Urban Summit (2026)', category: 'Keeping It Urban Summit' }] },
 ]
 
@@ -125,7 +125,7 @@ function WritingIndex() {
       <MobileHeader page="writing" />
       {CATEGORY_TREE.map(node => <CategoryNode key={node.label} node={node} depth={0} />)}
       <p className={styles.inspired}>
-        Here's what <Link to="/media">inspired me</Link> this year.
+        Here's what <Link to="/media">inspired me</Link> this year...
       </p>
     </div>
   )

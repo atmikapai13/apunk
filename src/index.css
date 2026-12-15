@@ -3,8 +3,7 @@
 }
 
 :root {
-  --bg: #ffffff;
-  --bg: #f8fbfd;
+  --bg: #f8fbfd; /* pale blue-white (pure white was #ffffff) */
   --text: #111;
   --muted: #666;
   --muted-text: #727272;  /* 4.6:1 on the page background; the old #999 was 2.7:1 */
@@ -15,6 +14,7 @@
   --mono: ui-monospace, 'Fira Mono', monospace;
   --content-width: 500px;       /* body text column on Home and Contact */
   --content-width-wide: 700px;  /* Writing list and articles */
+  --content-width-media: 900px; /* Media page only: wide enough for the poster mosaic */
   --font-family-headline: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-weight-headline: 400;
   --letter-spacing-headline: 0.05em;
@@ -29,6 +29,9 @@
   --text-lg: 1.5rem;
   --text-xl: 1.8rem;
   --text-headline: 3rem;     /* page and section titles */
+
+  /* Hover/selected states italicize instead of tilting; --tilt stays 0 so the leftover skewX(var(--tilt)) rules do nothing. */
+  --tilt: 0deg;
 
   /* Line heights */
   --leading-tight: 1.1;      /* headings */
@@ -72,8 +75,7 @@ a:hover {
   color: var(--link);
   text-decoration: none;
   font-weight: 600;
-  font-style:italic;
-
+  font-style: italic;
 }
 
 img {

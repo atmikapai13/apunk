@@ -8,7 +8,7 @@ const path = require('path')
 const SHEET_ID = '1na-wn3B40g4TpuHX4A97epy7KzuUErMhBLGlVJsc9Ws'
 const dataDir = path.join(__dirname, '..', 'src/data')
 
-const tabUrl = tab => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`
+const tabUrl = tab => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}&headers=1` // headers=1: row 1 is always the header (Google's auto-detection can swallow the first data row into it)
 
 // The Articles tab may leave a name blank: fall back to the URL's last path segment, e.g.
 // ".../sam-altman-may-control-our-future" becomes "sam altman may control our future".
@@ -22,9 +22,9 @@ const TABS = [
   {
     tab: 'Movies',
     file: 'movies.json',
-    columns: ['movie', 'date', 'theater', 'festival'],
+    columns: ['movie', 'notes', 'date', 'theater', 'festival'],
     // newest first
-    toRecord: ([title, date, theater, festival]) => ({ title, date, theater: theater || undefined, festival: festival || undefined }),
+    toRecord: ([title, notes, date, theater, festival]) => ({ title, notes: notes || undefined, date, theater: theater || undefined, festival: festival || undefined }),
     required: ['title', 'date'],
     sort: (a, b) => b.date.localeCompare(a.date),
   },

@@ -36,6 +36,8 @@
   color: var(--link);
   font-weight: 600;
   font-style: italic;
+  transform: skewX(var(--tilt));
+  transform-origin: left center;
 }
 
 .label {

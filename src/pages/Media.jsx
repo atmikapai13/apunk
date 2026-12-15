@@ -2,9 +2,66 @@ import { useState } from 'react'
 import StickyBand from '../components/StickyBand'
 import MobileHeader from '../components/MobileHeader'
 import movies from '../data/movies.json'
+import posters from '../data/posters.json'
+import covers from '../data/covers.json'
 import books from '../data/books.json'
 import articles from '../data/articles.json'
 import styles from './Media.module.css'
+
+
+// Finder-style view icons: outlined 2x2 squares for posters, bullets with lines for the list
+function PostersIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+      <rect x="1.7" y="1.7" width="4.8" height="4.8" rx="1.3" />
+      <rect x="9.5" y="1.7" width="4.8" height="4.8" rx="1.3" />
+      <rect x="1.7" y="9.5" width="4.8" height="4.8" rx="1.3" />
+      <rect x="9.5" y="9.5" width="4.8" height="4.8" rx="1.3" />
+    </svg>
+  )
+}
+
+function ListIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M5.6 3.2h8.6M5.6 8h8.6M5.6 12.8h8.6" />
+      <path d="M1.8 3.2h.1M1.8 8h.1M1.8 12.8h.1" strokeWidth="2" />
+    </svg>
+  )
+}
+
+const VIEWS = {
+  posters: ['Poster view', PostersIcon],
+  list: ['List view', ListIcon],
+}
+
+// The posters | list icon buttons at the right of the category line.
+// Outside list view they're nudged 6px right so the last icon lines up with the grid and the year tabs.
+function ViewSwitch({ label, options, view, onChange }) {
+  return (
+    <div className={`${styles.viewToggle} ${view !== 'list' ? styles.viewTogglePosters : ''}`} role="group" aria-label={label}>
+      {options.map(v => {
+        const [name, Icon] = VIEWS[v]
+        return (
+          <button
+            key={v}
+            type="button"
+            className={`${styles.viewButton} ${view === v ? styles.viewButtonActive : ''}`}
+            aria-pressed={view === v}
+            aria-label={name}
+            title={name}
+            onClick={() => onChange(v)}
+          >
+            <Icon />
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+const POSTER_URL = 'https://image.tmdb.org/t/p/w342'
+const POSTER_URL_LARGE = 'https://image.tmdb.org/t/p/w500' // the 2x2 posters are shown bigger, so they get a sharper image
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -59,6 +116,8 @@ function Entry({ date, showDate = true, children }) {
   )
 }
 
+const CATEGORIES = [['films', 'Films'], ['books', 'Books'], ['articles', 'Articles']]
+
 export default function Media() {
   const filmsByYear = groupByYear(movies)
   const booksByYear = groupByYear(books)
@@ -66,55 +125,165 @@ export default function Media() {
   const years = [...new Set([...Object.keys(filmsByYear), ...Object.keys(booksByYear), ...Object.keys(articlesByYear)])].sort().reverse()
 
   const [selected, setSelected] = useState(years[0])
+  const [category, setCategory] = useState('films')
+  const [view, setView] = useState('posters') // 'posters' | 'list'; one switch controls Films and Books (Articles are always a list)
+  const byYear = { films: filmsByYear, books: booksByYear, articles: articlesByYear }
+  // A category tab only shows for years that have entries in it. If the chosen category has none in the selected year,
+  // fall back to the first that does (the choice itself is kept, so it comes back when a year has it again).
+  const availableCategories = CATEGORIES.filter(([key]) => byYear[key][selected])
+  const activeCategory = availableCategories.some(([key]) => key === category) ? category : availableCategories[0]?.[0]
 
   return (
     <div className={styles.center}>
       <MobileHeader page="media" />
-      <StickyBand className={styles.intro}>
+      <div className={styles.layout}>
+      <aside className={styles.intro}>
         <p>
           I'm experimenting with something new here, availed by consumer agents and coding on the fly.
-        </p>
+          </p>
         <p>
-          I've given my <a href="https://instinct.com/" target="_blank" rel="noreferrer">Instinct agent</a> access to my New York Public Library, Brooklyn Public Library, and AMC accounts, and every month it pulls my activity. I also share articles with it, and it keeps a running log.
-        </p>
+          I've given my <a href="https://instinct.com/" target="_blank" rel="noreferrer">Instinct agent</a> access to my <a href="https://www.nypl.org/" target="_blank" rel="noreferrer">New York Public Library</a>, <a href="https://www.bklynlibrary.org/" target="_blank" rel="noreferrer">Brooklyn Public Library</a>, and <a href="https://www.amctheatres.com/amcstubs/a-list" target="_blank" rel="noreferrer">AMC A-List</a> accounts. I also share articles with it; I'm waiting on a secure Apple News connection. 
+          </p>
+          <p>
+          Every month, my agent pulls my activity and keeps a running log:
+          </p>
+          
+        
         <p>
-          Here's a non-exhaustive list of my media consumption:
+          
         </p>
+      </aside>
+      <div className={styles.main}>
+      <StickyBand className={styles.bandPad}>
+        <div className={styles.tabBar}>
+          <nav className={styles.yearTabs} aria-label="Year">
+            {years.map(year => (
+              <button
+                key={year}
+                type="button"
+                className={`${styles.yearTab} ${year === selected ? styles.yearTabActive : ''}`}
+                aria-pressed={year === selected}
+                onClick={() => setSelected(year)}
+              >
+                {year}
+              </button>
+            ))}
+          </nav>
+          <div className={styles.categoryRow}>
+            <nav className={`${styles.yearTabs} ${styles.categoryTabs}`} aria-label="Category">
+              {availableCategories.map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`${styles.yearTab} ${key === activeCategory ? styles.yearTabActive : ''}`}
+                  aria-pressed={key === activeCategory}
+                  onClick={() => setCategory(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+            {activeCategory !== 'articles' && (
+              <ViewSwitch label="View" options={['posters', 'list']} view={view} onChange={setView} />
+            )}
+          </div>
+        </div>
       </StickyBand>
-      <nav className={styles.yearTabs} aria-label="Year">
-        {years.map(year => (
-          <button
-            key={year}
-            type="button"
-            className={`${styles.yearTab} ${year === selected ? styles.yearTabActive : ''}`}
-            aria-pressed={year === selected}
-            onClick={() => setSelected(year)}
-          >
-            {year}
-          </button>
-        ))}
-      </nav>
       {years.filter(year => year === selected).map(year => (
         <section key={year} className={styles.year}>
 
-          {filmsByYear[year] && (
+          {activeCategory === 'films' && filmsByYear[year] && (
             <section className={styles.group}>
-              <h3 className={styles.groupHeading}>Films</h3>
-              <ul className={styles.list}>
-                {filmsByYear[year].map((m, i, list) => (
-                  <Entry key={m.title + m.date} date={monthLabel(list, i)}>
-                    {m.title}
-                    {m.theater && <span className={styles.meta}>, {m.theater}</span>}
-                    {m.festival && <span className={styles.meta}> ({m.festival})</span>}
-                  </Entry>
-                ))}
-              </ul>
+              {view === 'list' ? (
+                <ul className={styles.list}>
+                  {filmsByYear[year].map((m, i, list) => (
+                    <Entry key={m.title + m.date} date={monthLabel(list, i)}>
+                      {m.title}
+                      {m.theater && <span className={styles.meta}>, {m.theater}</span>}
+                      {m.festival && <span className={styles.meta}> ({m.festival})</span>}
+                      {m.notes && <span className={styles.meta}> · {m.notes}</span>}
+                    </Entry>
+                  ))}
+                </ul>
+              ) : (
+                // Mosaic: films with a note (a Q&A, live music...) or a festival take a 2x2 block, the rest are 1x1
+                <div className={styles.mosaicWrap}>
+                  <ul className={`${styles.posterGrid} ${styles.mosaic}`}>
+                    {filmsByYear[year].map(m => {
+                      const poster = posters[m.title]?.poster
+                      const id = posters[m.title]?.id
+                      const big = Boolean(m.notes || m.festival)
+                      const caption = [m.title, m.theater, m.notes].filter(Boolean).join(' · ')
+                      const card = poster ? (
+                        <img src={(big ? POSTER_URL_LARGE : POSTER_URL) + poster} alt={m.title} loading="lazy" className={styles.posterImg} />
+                      ) : (
+                        <span className={styles.posterFallback}>{m.title}</span>
+                      )
+                      return (
+                        <li key={m.title + m.date} className={`${styles.poster} ${big ? styles.posterBig : ''}`}>
+                          {id ? (
+                            <a href={`https://www.themoviedb.org/movie/${id}`} target="_blank" rel="noreferrer">{card}</a>
+                          ) : card}
+                          <span className={styles.posterCaption}>{caption}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )}
+              {view !== 'list' && <p className={styles.attribution}>Note: Film posters from TMDB API but is not endorsed or certified by TMDB.</p>}
             </section>
           )}
 
-          {articlesByYear[year] && (
+          {activeCategory === 'books' && booksByYear[year] && (
             <section className={styles.group}>
-              <h3 className={styles.groupHeading}>Articles</h3>
+              {view === 'list' ? (
+                <ul className={styles.list}>
+                  {booksByYear[year].map(b => (
+                    <Entry key={b.title + (b.date || '')} showDate={false}>
+                      {b.goodreads ? (
+                        <a href={b.goodreads} target="_blank" rel="noreferrer" className={styles.articleLink}>
+                          {b.title}
+                          {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
+                        </a>
+                      ) : (
+                        <>
+                          {b.title}
+                          {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
+                        </>
+                      )}
+                    </Entry>
+                  ))}
+                </ul>
+              ) : (
+                <div className={styles.mosaicWrap}>
+                <ul className={`${styles.posterGrid} ${styles.books}`}>
+                  {booksByYear[year].map(b => {
+                    const cover = covers[b.title]?.cover
+                    const caption = [b.title, b.author && formatAuthor(b.author)].filter(Boolean).join(' · ')
+                    const card = cover ? (
+                      <img src={cover} alt={b.title} loading="lazy" className={styles.posterImg} />
+                    ) : (
+                      <span className={styles.posterFallback}>{b.title}</span>
+                    )
+                    return (
+                      <li key={b.title + (b.date || '')} className={styles.poster}>
+                        {b.goodreads ? (
+                          <a href={b.goodreads} target="_blank" rel="noreferrer">{card}</a>
+                        ) : card}
+                        <span className={styles.posterCaption}>{caption}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+                </div>
+              )}
+              {view !== 'list' && <p className={styles.attribution}>Note: Book covers sourced from Google Books API.</p>}
+            </section>
+          )}
+
+          {activeCategory === 'articles' && articlesByYear[year] && (
+            <section className={styles.group}>
               <ul className={styles.list}>
                 {articlesByYear[year].map(a => (
                   <Entry key={a.url} showDate={false}>
@@ -133,31 +302,11 @@ export default function Media() {
               </ul>
             </section>
           )}
-
-          {booksByYear[year] && (
-            <section className={styles.group}>
-              <h3 className={styles.groupHeading}>Books</h3>
-              <ul className={styles.list}>
-                {booksByYear[year].map(b => (
-                  <Entry key={b.title + (b.date || '')} showDate={false}>
-                    {b.goodreads ? (
-                      <a href={b.goodreads} target="_blank" rel="noreferrer" className={styles.articleLink}>
-                        {b.title}
-                        {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
-                      </a>
-                    ) : (
-                      <>
-                        {b.title}
-                        {b.author && <span className={styles.byline}>by {formatAuthor(b.author)}</span>}
-                      </>
-                    )}
-                  </Entry>
-                ))}
-              </ul>
-            </section>
-          )}
         </section>
       ))}
+      <div className={styles.bottomFade} aria-hidden="true" />
+      </div>
+      </div>
     </div>
   )
 }

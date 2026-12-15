@@ -1,3 +1,31 @@
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0 48px;
+}
+
+.copy {
+  flex: 0 1 var(--content-width);
+}
+
+/* Local Guides badge in the top right of the page; wraps below the text if there isn't room beside it */
+.badge {
+  display: block;
+  margin-left: auto;
+  margin-right: -5px; /* with the clip below, the card's right edge lines up with the right edge of the page */
+  /* the badge image has 5px of empty space above its card; pull it up so the card's top edge lines up with the top of
+     the capitals in the first line of body text (measured from a screenshot: -1px left it ~1px low) */
+  margin-top: -2px;
+}
+
+/* The badge is a remote SVG, so its drop shadow can't be turned off from here. The card is a 340x120 rounded rect
+   (12px corners) inset 5px in the 350x130 image; clipping the image to the card cuts the shadow away. */
+.badge img {
+  clip-path: inset(4.5px round 12.5px);
+}
+
 .contactText {
   font-size: var(--text-body);
   max-width: var(--content-width);

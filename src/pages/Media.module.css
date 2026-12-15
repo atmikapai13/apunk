@@ -1,22 +1,106 @@
 .center {
-  max-width: var(--content-width-wide);
+  max-width: calc(190px + 48px + 800px); /* intro column + gap + gallery; fits beside the sidebar in the 1300px shell */
   min-height: 100vh;
 }
 
-.intro p {
+/* Two columns: a narrow intro note on the left, the tabs and gallery on the right */
+.layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  column-gap: 70px; /* same as the gap between the sidebar and this page (.shell in Layout.module.css) */
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+}
+
+/* The intro stays pinned beside the gallery as the page scrolls */
+.intro {
+  position: sticky;
+  top: 25px;
   font-size: var(--text-body);
   line-height: var(--leading-normal);
-  max-width: var(--content-width);
+}
+
+.intro p {
   margin: 0 0 12px;
 }
 
-/* The intro sits in a StickyBand, which pins it to the top of the window; this adds the gap below it */
-.intro {
+/* gap below the year/category bar, before the content scrolls past */
+.bandPad {
   padding-bottom: 16px;
 }
 
 .year {
-  margin-bottom: 40px;
+  margin-bottom: 41px; /* the end of the page needs about 38px of clear space, the height of the bottom fade (--margin + --fade), so the last row and its credit note end above it */
+}
+
+/* The mirror of the sticky band's fade at the top: a soft fade near the bottom of the window, so posters dim out as they
+   scroll under it, with a little clear margin below it. It's the last thing on the page and sticks to the bottom while there is more to scroll;
+   at the very end it rests over the empty space below the content. Desktop only, like the sticky band. */
+.bottomFade {
+  --margin: 24px; /* clean strip of page background at the very bottom of the window, so posters stop short of the edge */
+  --fade: 14px;   /* the soft fade above that strip (the one under the sticky band at the top is 25px) */
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  height: calc(var(--margin) + var(--fade));
+  margin-top: calc(-1 * (var(--margin) + var(--fade)));
+  margin-bottom: -25px; /* lets it rest over the page's own 25px bottom padding, so the end of the page isn't 25px taller than it needs to be */
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--bg) 0,
+    var(--bg) var(--margin),
+    color-mix(in srgb, var(--bg) 85%, transparent) calc(var(--margin) + var(--fade) * 0.2),
+    color-mix(in srgb, var(--bg) 55%, transparent) calc(var(--margin) + var(--fade) * 0.45),
+    color-mix(in srgb, var(--bg) 25%, transparent) calc(var(--margin) + var(--fade) * 0.7),
+    transparent calc(var(--margin) + var(--fade))
+  );
+}
+
+/* Years on the top line (right-aligned); below, categories (Films, Books, Articles) on the left and the posters | list icons on the right share one line */
+.tabBar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  row-gap: 28px; /* breathing room between the year line and the category line; the icons are taller than the text */
+}
+
+.tabBar .yearTabs {
+  margin-bottom: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-content: flex-end;
+}
+
+/* the wrapper dissolves so its tabs and the view icons place themselves in the grid */
+.categoryRow {
+  display: contents;
+}
+
+.tabBar .categoryTabs {
+  grid-column: 1;
+  grid-row: 2;
+  justify-content: flex-start;
+}
+
+.categoryRow > :not(nav) {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+
+/* categories are a step below the years but big enough to hold their own beside the 28px icons; the selected one is largest */
+.tabBar .categoryTabs .yearTab {
+  font-size: 1.15rem;
+}
+
+.tabBar .categoryTabs .yearTabActive,
+.tabBar .categoryTabs .yearTabActive:hover {
+  font-size: var(--text-xl);
+  font-weight: 700; /* only the selected category is extra bold; the selected year keeps its original weight */
 }
 
 /* Years sit side by side; the selected one is large, the rest stay small */
@@ -75,7 +159,7 @@
 
 .list {
   list-style: none;
-  padding-left: 20px;
+  padding-left: 0;
   margin: 0;
 }
 
@@ -109,7 +193,6 @@
 .articleLink:hover .byline {
   color: var(--link);
   font-weight: 600;
-  font-style: italic;
 }
 
 .articleLink:hover .byline {
@@ -125,10 +208,210 @@
   color: var(--muted-text);
 }
 
+.viewToggle {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+/* poster view only: each 16px icon sits centered in a 28px button; pull the toggle out by the 6px difference so the icon lines up with the poster grid and the year tabs */
+.viewTogglePosters {
+  margin-right: -6px;
+}
+
+/* same look as the Projects page's view toggle */
+.viewButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: #ccc;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.viewButton:hover {
+  color: #666;
+  background: #f0f0f0;
+}
+
+.viewButtonActive,
+.viewButtonActive:hover {
+  color: #333;
+  background: #e8e8e8;
+}
+
+.posterGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* book covers; the Films mosaic sets its own columns */
+  gap: 14px 10px;
+}
+
+/* Films mosaic. The grid's rows are as tall as a 2:3 poster is for the column width (the wrapper is a size container, so
+   cqw is its width), so a 1x1 cell is exactly poster-shaped and a 2x2 cell nearly is. grid-auto-flow: dense backfills the
+   gaps the big posters leave, so the order is roughly chronological rather than strictly. */
+.mosaicWrap {
+  container-type: inline-size;
+}
+
+.posterGrid.mosaic {
+  --cols: 10;
+  --gap: 10px;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 1.5);
+  grid-auto-flow: dense;
+  gap: var(--gap);
+}
+
+/* When the page is wide, add columns rather than stretching the posters: 12 cells = 6 posters across (~125px each at the 800px gallery width) */
+@container (min-width: 720px) {
+  .posterGrid.mosaic {
+    --cols: 12;
+  }
+}
+
+/* Book covers are the same size as the smallest film poster: the same number across at each width, with the same 10px gap */
+.posterGrid.books {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+@container (min-width: 720px) {
+  .posterGrid.books {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.mosaic .poster {
+  aspect-ratio: auto;
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* big posters are 1.5x a normal one (3x3 cells vs 2x2), not 2x */
+.mosaic .posterBig {
+  grid-column: span 3;
+  grid-row: span 3;
+}
+
+.poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--muted-text);
+}
+
+.poster a {
+  display: block;
+  height: 100%;
+}
+
+.posterImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* films with no poster show their title on a plain tile */
+.posterFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: var(--leading-tight);
+  color: var(--text);
+  background: var(--bg, transparent);
+  border: 1px solid var(--muted-text);
+  box-sizing: border-box;
+}
+
+/* title, date and theater slide up over the poster on hover */
+.posterCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 6px 6px;
+  font-size: 0.7rem;
+  line-height: var(--leading-tight);
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.poster:hover .posterCaption {
+  opacity: 1;
+}
+
+.attribution {
+  margin: 5px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted-text);
+  font-style: italic;
+}
+
 @media (max-width: 900px) {
+  .layout {
+    display: block; /* intro stacks above the tabs and gallery */
+  }
+
+  /* on a phone the categories and years don't fit side by side, so they stack again */
+  .tabBar {
+    grid-template-columns: 1fr;
+  }
+
+  .tabBar .yearTabs,
+  .tabBar .categoryTabs,
+  .categoryRow > :not(nav) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .tabBar .yearTabs {
+    order: -1;
+  }
+
+  .intro {
+    position: static;
+  }
+
+  .bottomFade {
+    display: none;
+  }
+
+  .posterGrid.mosaic {
+    --cols: 6;
+  }
+
+  .posterGrid.books {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .yearTabs .yearTabActive,
   .yearTabs .yearTabActive:hover {
     font-size: var(--text-lg);
+  }
+
+  /* the year drops to text-lg here, so the selected category steps down below it */
+  .tabBar .categoryTabs .yearTab {
+    font-size: 1rem;
+  }
+
+  .tabBar .categoryTabs .yearTabActive,
+  .tabBar .categoryTabs .yearTabActive:hover {
+    font-size: 1.3rem;
   }
 
   /* Same hierarchy as the Writing page: two classes beat the composed typography class (headingSub is 1.8rem) */

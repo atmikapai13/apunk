@@ -1,5 +1,29 @@
 [
   {
+    "title": "Our Phantom Future",
+    "author": "Riley Walz",
+    "url": "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html?unlocked_article_code=1.X1E.kFaJ.fjq4FQa3ZPuX&smid=url-share",
+    "source": "The New York Times",
+    "date": "2026-12-14",
+    "year": "2026"
+  },
+  {
+    "title": "My Nights with the Lonely Crowd",
+    "author": "Becca Young",
+    "url": "https://thebaffler.com/latest/my-nights-with-the-lonely-crowd-young",
+    "source": "The Baffler",
+    "date": "2026-12-09",
+    "year": "2026"
+  },
+  {
+    "title": "The Great Wealth Transfer Is Causing Trust Issues",
+    "author": "Jennifer Wilson",
+    "url": "https://www.newyorker.com/magazine/2026/11/30/the-great-wealth-transfer-is-causing-trust-issues",
+    "source": "The New Yorker",
+    "date": "2026-11-23",
+    "year": "2026"
+  },
+  {
     "title": "Good Enough for a Tuesday Night",
     "author": "Merritt Tierce",
     "url": "https://www.newyorker.com/culture/the-weekend-essay/good-enough-for-a-tuesday-night",
@@ -80,6 +104,14 @@
     "year": "2026"
   },
   {
+    "title": "The Great Feminization",
+    "author": "Helen Andrews",
+    "url": "https://www.compactmag.com/article/the-great-feminization/",
+    "source": "Compact Magazine",
+    "date": "2025-10-16",
+    "year": "2026"
+  },
+  {
     "title": "What Our Society Would Lose If Lindsay Clancy Is Exonerated",
     "author": "Jacob Eisler",
     "url": "https://www.nationalreview.com/articles/what-our-society-would-lose-if-lindsay-clancy-is-exonerated",
@@ -112,6 +144,13 @@
     "author": "Jordan McGillis",
     "url": "https://www.nationalreview.com/magazine/january-2027/republicans-must-reject-anti-indian-bigotry",
     "source": "National Review",
+    "year": "2026"
+  },
+  {
+    "title": "Wall Street’s Biggest Stock Markets Introduce Round-the-Clock Trading",
+    "author": "Aruni Soni and Joe Rennison",
+    "url": "https://www.nytimes.com/2026/12/06/business/stock-market-iround-the-clock-trading.html?smid=nytcore-ios-share",
+    "source": "The New York Times",
     "year": "2026"
   }
 ]

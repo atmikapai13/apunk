@@ -7,7 +7,7 @@ const ACTIVE_BY_PREFIX = [
   ['/projects-grid', 'projects'],
   ['/projects-carousel', 'projects'],
   ['/writing', 'writing'],
-  ['/media', 'writing'],
+  ['/media', 'media'],
   ['/contact', 'contact'],
 ]
 

@@ -92,6 +92,8 @@ export default function WarpName() {
         fill={active ? '#0000EE' : '#111'}
         x="0"
         y={y}
+        // on hover the name leans right like italics (a skewX with a negative angle; the name is SVG, so font-style doesn't apply)
+        style={{ transformBox: 'fill-box', transformOrigin: 'left center', transform: hovered ? 'skewX(-12deg)' : 'none', transition: 'transform 0.15s' }}
       >
         ATMIKA PAI
       </text>

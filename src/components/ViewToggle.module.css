@@ -19,6 +19,7 @@
 .btn:hover {
   color: #666;
   background: #f0f0f0;
+  transform: none; /* icon buttons don't take the site-wide left lean on hover */
 }
 
 .active {
