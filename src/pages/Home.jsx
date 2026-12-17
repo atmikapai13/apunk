@@ -22,6 +22,8 @@ export default function Home() {
             <img src={atmika} alt="Atmika Pai" className={styles.photo} />
             {/* a hidden link over the pupil of the right eye */}
             <Link to="/media" className={styles.eye} aria-label="What inspires me" />
+            {/* and one over the left eye */}
+            <a href="https://atmikapai.dev/rolodex/" className={`${styles.eye} ${styles.leftEye}`} aria-label="Rolodex" />
           </div>
         </StickyBand>
 

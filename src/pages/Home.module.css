@@ -31,6 +31,12 @@
   border-radius: 50%;
 }
 
+/* Over the pupil of the left eye: centre at 33% / 45% of the image */
+.leftEye {
+  left: 33%;
+  top: 45%;
+}
+
 .bio {
   margin-top: 6px;
 }
