@@ -143,13 +143,12 @@
   }
 
   .influenceSpacer {
-    flex: 0 0 calc(var(--text-body) * var(--leading-prose)); /* one influence line height, i.e. a line break */
+    flex: 0 0 calc(var(--text-xs) * var(--leading-prose)); /* one influence line height, i.e. a line break */
     min-height: 0;
     max-height: none;
   }
 
   .influence {
-    font-size: var(--text-body); /* body-text size on a phone; the grey colour and monospace font stay */
     text-align: left;
   }
 
