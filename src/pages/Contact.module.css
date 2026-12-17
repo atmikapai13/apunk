@@ -38,6 +38,11 @@
 }
 
 @media (max-width: 900px) {
+  /* the Local Guides badge is desktop only */
+  .badge {
+    display: none;
+  }
+
   .contactPhotoWrap {
     display: block;
     width: 100%;

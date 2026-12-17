@@ -2,47 +2,65 @@
   "Paper Tiger": {
     "id": 1381273,
     "poster": "/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
-    "matched": "Paper Tiger (2026)"
+    "matched": "Paper Tiger (2026)",
+    "year": "2026",
+    "director": "James Gray"
   },
   "The Hunger Games: Sunrise on the Reaping": {
     "id": 1300968,
     "poster": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-    "matched": "The Hunger Games: Sunrise on the Reaping (2026)"
+    "matched": "The Hunger Games: Sunrise on the Reaping (2026)",
+    "year": "2026",
+    "director": "Francis Lawrence"
   },
   "Gone with the Wind": {
     "id": 770,
     "poster": "/lNz2Ow0wGCAvzckW7EOjE03KcYv.jpg",
-    "matched": "Gone with the Wind (1939)"
+    "matched": "Gone with the Wind (1939)",
+    "year": "1939",
+    "director": "Victor Fleming"
   },
   "Wild Horse Nine": {
     "id": 891621,
     "poster": "/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
-    "matched": "Wild Horse Nine (2026)"
+    "matched": "Wild Horse Nine (2026)",
+    "year": "2026",
+    "director": "Martin McDonagh"
   },
   "Manhattan by Numbers": {
     "id": 260447,
     "poster": "/hRh1KkFMXsF2jKn8ssFdBXDstQt.jpg",
-    "matched": "Manhattan by Numbers (1993)"
+    "matched": "Manhattan by Numbers (1993)",
+    "year": "1993",
+    "director": "Amir Naderi"
   },
   "The Draughtsman's Contract": {
     "id": 10831,
     "poster": "/ljeTWR2kowGXijMc8LMuy72ULM3.jpg",
-    "matched": "The Draughtsman's Contract (1982)"
+    "matched": "The Draughtsman's Contract (1982)",
+    "year": "1982",
+    "director": "Peter Greenaway"
   },
   "Temple Grandin": {
     "id": 33602,
     "poster": "/gQhQ6yEkUkDDo1zugpq46PJN8xZ.jpg",
-    "matched": "Temple Grandin (2010)"
+    "matched": "Temple Grandin (2010)",
+    "year": "2010",
+    "director": "Mick Jackson"
   },
   "Fjord": {
     "id": 1401459,
     "poster": "/rhKlzjAJCEKUjxEk1qwr4bgbXlG.jpg",
-    "matched": "Fjord (2026)"
+    "matched": "Fjord (2026)",
+    "year": "2026",
+    "director": "Cristian Mungiu"
   },
   "You Can See Everything": {
     "id": 1765072,
     "poster": "/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
-    "matched": "You Can See Everything (2026)"
+    "matched": "You Can See Everything (2026)",
+    "year": "2026",
+    "director": "Nathan Fielder, Lance Oppenheim"
   },
   "MUSK Introduction with Director Alex Gibney": {
     "id": null,
@@ -51,266 +69,400 @@
   "The Only Living Pickpocket in New York": {
     "id": 1458099,
     "poster": "/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
-    "matched": "The Only Living Pickpocket in New York (2026)"
+    "matched": "The Only Living Pickpocket in New York (2026)",
+    "year": "2026",
+    "director": "Noah Segan"
   },
   "Primetime": {
     "id": 1375441,
     "poster": "/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
-    "matched": "Primetime (2026)"
+    "matched": "Primetime (2026)",
+    "year": "2026",
+    "director": "Lance Oppenheim"
   },
   "A Man of His Time": {
     "id": 1318864,
     "poster": "/4JvPjkH0OXm6K1IFcjl2kk8gerC.jpg",
-    "matched": "A Man of His Time (2026)"
+    "matched": "A Man of His Time (2026)",
+    "year": "2026",
+    "director": "Emmanuel Marre"
   },
   "THE WEIGHT + Special In-Person Q&A with Ethan Hawke": {
     "id": 1433583,
     "poster": "/8i5iZV50CoEtmDCFM7RSxCkpE8h.jpg",
-    "matched": "The Weight (2026)"
+    "matched": "The Weight (2026)",
+    "year": "2026",
+    "director": "Padraic McKinley"
   },
   "The Namesake – 20th Anniversary Screening": {
     "id": 16727,
     "poster": "/hxrf7HDwh0nIX4xXE06BdpEKW1V.jpg",
-    "matched": "The Namesake (2007)"
+    "matched": "The Namesake (2007)",
+    "year": "2007",
+    "director": "Mira Nair"
   },
   "Ball of Fire": {
     "id": 29884,
     "poster": "/t9L16dMTuNq4saLpQswZjkNvaMt.jpg",
-    "matched": "Ball of Fire (1941)"
+    "matched": "Ball of Fire (1941)",
+    "year": "1941",
+    "director": "Howard Hawks"
   },
   "The Name of the Rose": {
     "id": 192,
     "poster": "/fY8MAv403bTIfFPP4ePdHGHUKrp.jpg",
-    "matched": "The Name of the Rose (1986)"
+    "matched": "The Name of the Rose (1986)",
+    "year": "1986",
+    "director": "Jean-Jacques Annaud"
   },
   "Stroszek": {
     "id": 11698,
     "poster": "/wDq9ytRxoVpICRcx1BvagmXhd4t.jpg",
-    "matched": "Stroszek (1977)"
+    "matched": "Stroszek (1977)",
+    "year": "1977",
+    "director": "Werner Herzog"
   },
   "La La Land 10th Anniversary": {
     "id": 313369,
     "poster": "/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
-    "matched": "La La Land (2016)"
+    "matched": "La La Land (2016)",
+    "year": "2016",
+    "director": "Damien Chazelle"
   },
   "The Odyssey": {
     "id": 1368337,
     "poster": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
-    "matched": "The Odyssey (2026)"
+    "matched": "The Odyssey (2026)",
+    "year": "2026",
+    "director": "Christopher Nolan"
   },
   "Spider-Man: Brand New Day": {
     "id": 969681,
     "poster": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-    "matched": "Spider-Man: Brand New Day (2026)"
+    "matched": "Spider-Man: Brand New Day (2026)",
+    "year": "2026",
+    "director": "Destin Daniel Cretton"
   },
   "Boyhood 12th Anniversary": {
     "id": 85350,
     "poster": "/2BvtvDUyxiMJ4dmKfiQf4qdOHQN.jpg",
-    "matched": "Boyhood (2014)"
+    "matched": "Boyhood (2014)",
+    "year": "2014",
+    "director": "Richard Linklater"
   },
   "I Want Your Sex": {
     "id": 1288059,
     "poster": "/pR7SIX3AwqdoD96OI44oLG98e7g.jpg",
-    "matched": "I Want Your Sex (2026)"
+    "matched": "I Want Your Sex (2026)",
+    "year": "2026",
+    "director": "Gregg Araki"
   },
   "Bird of Paradise": {
     "id": 92341,
     "poster": "/n2vjVQ1Y3m0LBTm59bYm1NfclqW.jpg",
-    "matched": "Bird of Paradise (1932)"
+    "matched": "Bird of Paradise (1932)",
+    "year": "1932",
+    "director": "King Vidor"
   },
   "Sherman's March": {
     "id": 41480,
     "poster": "/55YscDYNXdffYwDGMrpveqnsa9d.jpg",
-    "matched": "Sherman's March (1986)"
+    "matched": "Sherman's March (1986)",
+    "year": "1986",
+    "director": "Ross McElwee"
   },
   "Main Vaapas Aaunga": {
     "id": 1431068,
     "poster": "/wHTNsZxvlfRAndc52hGlbdCUXKS.jpg",
-    "matched": "Main Vaapas Aaunga (2026)"
+    "matched": "Main Vaapas Aaunga (2026)",
+    "year": "2026",
+    "director": "Imtiaz Ali"
   },
   "Minions & Monsters": {
     "id": 1315772,
     "poster": "/4LwvU9SZc8QQzW1X1FAPhNbXnEU.jpg",
-    "matched": "Minions & Monsters (2026)"
+    "matched": "Minions & Monsters (2026)",
+    "year": "2026",
+    "director": "Pierre Coffin"
   },
   "The Invite": {
     "id": 950028,
     "poster": "/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
-    "matched": "The Invite (2026)"
+    "matched": "The Invite (2026)",
+    "year": "2026",
+    "director": "Olivia Wilde"
   },
   "Obsession": {
     "id": 1339713,
     "poster": "/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
-    "matched": "Obsession (2026)"
+    "matched": "Obsession (2026)",
+    "year": "2026",
+    "director": "Curry Barker"
   },
   "Ninotchka": {
     "id": 1859,
     "poster": "/v4MkgNqZyodYwBDNbZ64MF9tVEL.jpg",
-    "matched": "Ninotchka (1939)"
+    "matched": "Ninotchka (1939)",
+    "year": "1939",
+    "director": "Ernst Lubitsch"
   },
   "Backrooms": {
     "id": 1083381,
     "poster": "/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
-    "matched": "Backrooms (2026)"
+    "matched": "Backrooms (2026)",
+    "year": "2026",
+    "director": "Kane Parsons"
   },
   "Drishyam 3": {
     "id": 847742,
     "poster": "/456FlpiU1iOBnaOxSd783QhZKWw.jpg",
-    "matched": "Drishyam 3 (2026)"
+    "matched": "Drishyam 3 (2026)",
+    "year": "2026",
+    "director": "Jeethu Joseph"
   },
   "The Devil Wears Prada 2": {
     "id": 1314481,
     "poster": "/fCAURTUx3YfsJ8k9I0UamjSILiR.jpg",
-    "matched": "The Devil Wears Prada 2 (2026)"
+    "matched": "The Devil Wears Prada 2 (2026)",
+    "year": "2026",
+    "director": "David Frankel"
   },
   "Hamlet": {
     "id": 10549,
     "poster": "/ilurgUOp6SCl4cuhfjctj1qxlfZ.jpg",
-    "matched": "Hamlet (1996)"
+    "matched": "Hamlet (1996)",
+    "year": "1996",
+    "director": "Kenneth Branagh"
   },
   "The AI Doc: Or How I Became an Apocaloptimist": {
     "id": 1596335,
     "poster": "/A610QT1gWjhJ1dJrXP9qMm4JMLr.jpg",
-    "matched": "The AI Doc: Or How I Became an Apocaloptimist (2026)"
+    "matched": "The AI Doc: Or How I Became an Apocaloptimist (2026)",
+    "year": "2026",
+    "director": "Daniel Roher, Charlie Tyrell"
   },
   "The Drama": {
     "id": 1325734,
     "poster": "/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
-    "matched": "The Drama (2026)"
+    "matched": "The Drama (2026)",
+    "year": "2026",
+    "director": "Kristoffer Borgli"
   },
   "Dhurandhar The Revenge": {
     "id": 1582770,
     "poster": "/ov8vrRLZGoXHpYjSY9Vpv1tHJX7.jpg",
-    "matched": "Dhurandhar: The Revenge (2026)"
+    "matched": "Dhurandhar: The Revenge (2026)",
+    "year": "2026",
+    "director": "Aditya Dhar"
   },
   "Project Hail Mary - 70mm Early Access": {
     "id": 687163,
     "poster": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
-    "matched": "Project Hail Mary (2026)"
+    "matched": "Project Hail Mary (2026)",
+    "year": "2026",
+    "director": "Phil Lord, Christopher Miller"
   },
   "Fruitvale Station": {
     "id": 157354,
     "poster": "/oXSy3nEKFtfw5iRxdG8ouEFAnxs.jpg",
-    "matched": "Fruitvale Station (2013)"
+    "matched": "Fruitvale Station (2013)",
+    "year": "2013",
+    "director": "Ryan Coogler"
   },
   "Sentimental Value": {
     "id": 1124566,
     "poster": "/AcbS8VMysrTpG9r4dgK1oyLsKYn.jpg",
-    "matched": "Sentimental Value (2025)"
+    "matched": "Sentimental Value (2025)",
+    "year": "2025",
+    "director": "Joachim Trier"
   },
   "Wuthering Heights": {
     "id": 1316092,
     "poster": "/tHEUPDaoE9qZHNT6d6Bo4jKedbr.jpg",
-    "matched": "“Wuthering Heights” (2026)"
+    "matched": "“Wuthering Heights” (2026)",
+    "year": "2026",
+    "director": "Emerald Fennell"
   },
   "Marty Supreme": {
     "id": 1317288,
     "poster": "/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
-    "matched": "Marty Supreme (2025)"
+    "matched": "Marty Supreme (2025)",
+    "year": "2025",
+    "director": "Josh Safdie"
   },
   "Dhurandhar": {
     "id": 1291608,
     "poster": "/o16feum0OhGVWqV4Y8IyNiWg79W.jpg",
-    "matched": "Dhurandhar (2025)"
+    "matched": "Dhurandhar (2025)",
+    "year": "2025",
+    "director": "Aditya Dhar"
   },
   "No Other Choice: Q&A with filmmaker Park Chan-wook": {
     "id": 639988,
     "poster": "/sBpxTGLzKnvPSVtL5yQYpSxvKEb.jpg",
-    "matched": "No Other Choice (2025)"
+    "matched": "No Other Choice (2025)",
+    "year": "2025",
+    "director": "Park Chan-wook"
   },
   "Eternity": {
     "id": 1259102,
     "poster": "/yiwGcjfDKXD5PqQnyKUU9kspWQQ.jpg",
-    "matched": "Eternity (2025)"
+    "matched": "Eternity (2025)",
+    "year": "2025",
+    "director": "David Freyne"
   },
   "Rental Family In-person Q&A with Brendan Fraser & Mari Yamamoto": {
     "id": 1208348,
     "poster": "/A5lswNlytTUrnMWsuD0NFfhZlf3.jpg",
-    "matched": "Rental Family (2025)"
+    "matched": "Rental Family (2025)",
+    "year": "2025",
+    "director": "Hikari"
   },
   "The Running Man with Edgar Wright In-Person Q&A": {
     "id": 798645,
     "poster": "/dKL78O9zxczVgjtNcQ9UkbYLzqX.jpg",
-    "matched": "The Running Man (2025)"
+    "matched": "The Running Man (2025)",
+    "year": "2025",
+    "director": "Edgar Wright"
   },
   "Sentimental Value: Q&A with director Joachim Trier and cast": {
     "id": 1124566,
     "poster": "/AcbS8VMysrTpG9r4dgK1oyLsKYn.jpg",
-    "matched": "Sentimental Value (2025)"
+    "matched": "Sentimental Value (2025)",
+    "year": "2025",
+    "director": "Joachim Trier"
   },
   "After the Hunt": {
     "id": 1265063,
     "poster": "/ggZKnAKUUQunX5MFBQexW0JzhNo.jpg",
-    "matched": "After the Hunt (2025)"
+    "matched": "After the Hunt (2025)",
+    "year": "2025",
+    "director": "Luca Guadagnino"
   },
   "Pillion": {
     "id": 1287141,
     "poster": "/7Pd6ChSQjSXy4snJiorSdzg2cG3.jpg",
-    "matched": "Pillion (2025)"
+    "matched": "Pillion (2025)",
+    "year": "2025",
+    "director": "Harry Lighton"
   },
   "Ink": {
     "id": 1532610,
     "poster": "/aZECpoGsveEXtxogaz0GMiyVB6n.jpg",
-    "matched": "INK (2026)"
+    "matched": "INK (2026)",
+    "year": "2026",
+    "director": "Danny Boyle"
   },
   "It's A Wonderful Life": {
     "id": 1585,
     "poster": "/bSqt9rhDZx1Q7UZ86dBPKdNomp2.jpg",
-    "matched": "It's a Wonderful Life (1946)"
+    "matched": "It's a Wonderful Life (1946)",
+    "year": "1946",
+    "director": "Frank Capra"
   },
   "Bright Leaves": {
     "id": 41475,
     "poster": "/pT64LBtCypaQgsunhEch3MZkSCn.jpg",
-    "matched": "Bright Leaves (2004)"
+    "matched": "Bright Leaves (2004)",
+    "year": "2004",
+    "director": "Ross McElwee"
   },
   "Remake": {
     "id": 1329909,
     "poster": "/zcN0Sv43IKkp5jrr0kNgqSkkpOk.jpg",
-    "matched": "Remake (2026)"
+    "matched": "Remake (2026)",
+    "year": "2026",
+    "director": "Ross McElwee"
   },
   "MUSK": {
     "id": 1096228,
     "poster": "/kTOeFV92c3QHJ3bEkT660P7BcWN.jpg",
-    "matched": "Musk (2026)"
+    "matched": "Musk (2026)",
+    "year": "2026",
+    "director": "Alex Gibney"
   },
   "The Weight": {
     "id": 1433583,
     "poster": "/8i5iZV50CoEtmDCFM7RSxCkpE8h.jpg",
-    "matched": "The Weight (2026)"
+    "matched": "The Weight (2026)",
+    "year": "2026",
+    "director": "Padraic McKinley"
   },
   "The Namesake": {
     "id": 16727,
     "poster": "/hxrf7HDwh0nIX4xXE06BdpEKW1V.jpg",
-    "matched": "The Namesake (2007)"
+    "matched": "The Namesake (2007)",
+    "year": "2007",
+    "director": "Mira Nair"
   },
   "Dhurandhar:": {
     "id": 1291608,
     "poster": "/8FHOtUpNIk5ZPEay2N2EY5lrxkv.jpg",
-    "matched": "Dhurandhar (2025)"
+    "matched": "Dhurandhar (2025)",
+    "year": "2025",
+    "director": "Aditya Dhar"
   },
   "Project Hail Mary": {
     "id": 687163,
     "poster": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
-    "matched": "Project Hail Mary (2026)"
+    "matched": "Project Hail Mary (2026)",
+    "year": "2026",
+    "director": "Phil Lord, Christopher Miller"
   },
   "No Other Choice": {
     "id": 639988,
     "poster": "/sBpxTGLzKnvPSVtL5yQYpSxvKEb.jpg",
-    "matched": "No Other Choice (2025)"
+    "matched": "No Other Choice (2025)",
+    "year": "2025",
+    "director": "Park Chan-wook"
   },
   "Rental Family": {
     "id": 1208348,
     "poster": "/A5lswNlytTUrnMWsuD0NFfhZlf3.jpg",
-    "matched": "Rental Family (2025)"
+    "matched": "Rental Family (2025)",
+    "year": "2025",
+    "director": "Hikari"
   },
   "The Running Man": {
     "id": 798645,
     "poster": "/dKL78O9zxczVgjtNcQ9UkbYLzqX.jpg",
-    "matched": "The Running Man (2025)"
+    "matched": "The Running Man (2025)",
+    "year": "2025",
+    "director": "Edgar Wright"
   },
   "Club Kid": {
     "id": 1585239,
     "poster": "/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
-    "matched": "Club Kid (2026)"
+    "matched": "Club Kid (2026)",
+    "year": "2026",
+    "director": "Jordan Firstman"
+  },
+  "The Smashing Machine": {
+    "id": 760329,
+    "poster": "/cwwvrdYeIrARXdiv09GIO6XWK5l.jpg",
+    "matched": "The Smashing Machine (2025)",
+    "year": "2025",
+    "director": "Benny Safdie"
+  },
+  "Eddington": {
+    "id": 648878,
+    "poster": "/4GIqZUgPZ146BhibsPHMHef2nXX.jpg",
+    "matched": "Eddington (2025)",
+    "year": "2025",
+    "director": "Ari Aster"
+  },
+  "One to One": {
+    "id": 1320392,
+    "poster": "/9SncSYtmHNJv2hwFkkHw6k8vNvX.jpg",
+    "matched": "One to One: John & Yoko (2025)",
+    "year": "2025",
+    "director": "Kevin Macdonald"
+  },
+  "The Brutalist": {
+    "id": 549509,
+    "poster": "/vP7Yd6couiAaw9jgMd5cjMRj3hQ.jpg",
+    "matched": "The Brutalist (2024)",
+    "year": "2024",
+    "director": "Brady Corbet"
   }
 }

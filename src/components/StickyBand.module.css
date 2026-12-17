@@ -27,13 +27,9 @@
     color-mix(in srgb, var(--bg) 25%, transparent) 70%,
     transparent 100%
   );
-  opacity: 0;
-  transition: opacity 0.25s;
+  opacity: var(--fade, 0); /* set from the scroll position in StickyBand.jsx */
+  will-change: opacity; /* its own layer: without it, changing the page's scroll position at the same moment as its content left stale pixels under the band */
   pointer-events: none;
-}
-
-.scrolled::after {
-  opacity: 1;
 }
 
 /* Not sticky on small screens: pinned content would take up too much of a phone screen */

@@ -4,7 +4,7 @@ import styles from './MobileHeader.module.css'
 const HEADERS = {
   writing: { title: 'Writing', subtitle: 'Essays, white papers, and musings' },
   portfolio: { title: 'Portfolio', subtitle: 'Spatial and creative software' },
-  media: { title: 'Media', subtitle: 'Books and films, by the year' },
+  media: { title: 'Media', subtitle: 'Books, films, and articles collected over time' },
   contact: { title: 'Contact', subtitle: 'Coffee and chitchat' },
 }
 

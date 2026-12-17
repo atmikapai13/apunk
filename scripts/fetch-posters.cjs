@@ -1,7 +1,8 @@
-// Looks up a TMDB poster for every film in src/data/movies.json and caches the results in src/data/posters.json,
+// Looks up a TMDB poster, release year and director for every film in src/data/movies.json and caches the results in src/data/posters.json,
 // keyed by the film's title. Only titles missing from the cache are fetched, so re-runs are fast and offline-safe.
 // movies.json is regenerated from the sheet on every build, which is why posters live in their own file.
 // Needs `tmdb_api` in .env (a v3 API key or a v4 read access token). Without it, the existing cache is kept.
+// Each entry is { id, poster, year, director }; year and director come from the film's TMDB details and credits.
 // To fix a wrong match, set that title's entry in posters.json by hand: { "id": 123, "poster": "/abc.jpg" } (it won't be overwritten).
 const fs = require('fs')
 const path = require('path')
@@ -14,6 +15,24 @@ try { process.loadEnvFile(path.join(__dirname, '..', '.env')) } catch {}
 const key = process.env.tmdb_api?.trim()
 
 const read = (p, fallback) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return fallback } }
+
+async function tmdb(pathname, params = {}) {
+  // A v4 token is a long JWT sent as a header; a v3 key is 32 hex characters sent as a query param.
+  const isToken = key.length > 40
+  const url = new URL(`https://api.themoviedb.org/3${pathname}`)
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v)
+  if (!isToken) url.searchParams.set('api_key', key)
+  const res = await fetch(url, isToken ? { headers: { Authorization: `Bearer ${key}` } } : undefined)
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  return res.json()
+}
+
+// Release year and director(s) for a TMDB film id
+async function details(id) {
+  const d = await tmdb(`/movie/${id}`, { append_to_response: 'credits' })
+  const directors = (d.credits?.crew || []).filter(c => c.job === 'Director').map(c => c.name)
+  return { year: (d.release_date || '').slice(0, 4) || null, director: directors.join(', ') || null }
+}
 
 async function search(title) {
   // A v4 token is a long JWT sent as a header; a v3 key is 32 hex characters sent as a query param.
@@ -53,9 +72,17 @@ async function main() {
 
   // Titles with no poster are retried each run; hand-edited entries with a poster are never overwritten.
   const titles = [...new Set(read(moviesPath, []).map(m => m.title))].filter(t => !posters[t]?.poster)
+  // Entries cached before year/director were added (or whose details failed) get them filled in by id.
+  for (const [title, entry] of Object.entries(posters)) {
+    if (entry.id && entry.year === undefined) {
+      try { Object.assign(entry, await details(entry.id)); console.log(`details ${title}  ->  ${entry.year}, ${entry.director}`) }
+      catch (err) { console.log(`Could not get details for "${title}" (${err.message}), will retry next run`) }
+    }
+  }
   for (const title of titles) {
     try {
       posters[title] = await lookup(title)
+      if (posters[title].id) Object.assign(posters[title], await details(posters[title].id))
       console.log(`${posters[title].poster ? 'ok     ' : 'no poster'} ${title}${posters[title].matched ? `  ->  ${posters[title].matched}` : ''}`)
     } catch (err) {
       console.log(`Could not look up "${title}" (${err.message}), will retry next run`)

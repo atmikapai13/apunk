@@ -20,7 +20,7 @@ export default function Home() {
         <StickyBand>
           <div className={styles.portrait}>
             <img src={atmika} alt="Atmika Pai" className={styles.photo} />
-            {/* a hidden link over the pupil of the right eye (desktop only) */}
+            {/* a hidden link over the pupil of the right eye */}
             <Link to="/media" className={styles.eye} aria-label="What inspires me" />
           </div>
         </StickyBand>

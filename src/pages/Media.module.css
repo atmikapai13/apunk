@@ -208,6 +208,23 @@
   color: var(--muted-text);
 }
 
+/* A film's director, festival and note: on a phone they sit on a second line, like a book's author;
+   on desktop they follow the title on the same line, after a comma: "Club Kid (2026), Dir. Jordan Firstman" */
+.filmSecond {
+  display: block;
+  color: var(--muted-text);
+}
+
+@media (min-width: 901px) {
+  .filmSecond {
+    display: inline;
+  }
+
+  .filmSecond::before {
+    content: ', ';
+  }
+}
+
 .viewToggle {
   display: flex;
   gap: 3px;
@@ -295,6 +312,38 @@
   grid-column: span 2;
   grid-row: span 2;
 }
+
+/* Films start as a blank slate: only the latest film and the tiles touching it show, and moving the cursor shows the
+   tile under it and its neighbors (see FilmMosaic). Posters fade in gently (with a very slight settle in size) and fade out
+   a little faster, so moving the cursor around feels soft rather than snapping. Touch screens have no hover, so posters always show there. */
+.revealGrid .poster {
+  background: transparent;
+}
+
+.revealGrid .posterImg,
+.revealGrid .posterFallback {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.45s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealGrid .revealed .posterImg,
+.revealGrid .revealed .posterFallback {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease-in-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealGrid .posterImg,
+  .revealGrid .posterFallback,
+  .revealGrid .revealed .posterImg,
+  .revealGrid .revealed .posterFallback {
+    transform: none;
+    transition: opacity 0.2s linear;
+  }
+}
+
 
 /* big posters are 1.5x a normal one (3x3 cells vs 2x2), not 2x */
 .mosaic .posterBig {
@@ -430,5 +479,10 @@
 
   .entry {
     margin-bottom: 10px;
+  }
+
+  /* no month column on a phone: films are a plain list, like books */
+  .date {
+    display: none;
   }
 }

@@ -46,7 +46,7 @@
   },
   {
     "title": "The Draughtsman's Contract",
-    "notes": "Live musical accompaniement",
+    "notes": "Live musical accompaniment",
     "date": "2026-11-05",
     "theater": "Roxy NYC"
   },
@@ -67,7 +67,7 @@
   },
   {
     "title": "MUSK",
-    "notes": "Introduction by Director Alex Gibney",
+    "notes": "Introduction by director",
     "date": "2026-10-11",
     "theater": "AMC Lincoln Square"
   },
@@ -75,13 +75,13 @@
     "title": "The Only Living Pickpocket in New York",
     "date": "2026-10-09",
     "theater": "Museum of the Moving Image (MOMI)",
-    "festival": "64th NYFF"
+    "festival": "64th New York Film Festival"
   },
   {
     "title": "Primetime",
     "date": "2026-10-08",
     "theater": "AMC 19th St",
-    "festival": "64th NYFF"
+    "festival": "64th New York Film Festival"
   },
   {
     "title": "A Man of His Time",
@@ -153,7 +153,7 @@
   },
   {
     "title": "Sherman's March",
-    "notes": "Q&A with Director Ross McElwee, led by Mira Nair",
+    "notes": "Q&A with director, led by Mira Nair",
     "date": "2026-07-09",
     "theater": "Film Forum"
   },
@@ -229,6 +229,7 @@
   },
   {
     "title": "Sentimental Value",
+    "notes": "Q&A with director and cast",
     "date": "2026-02-16",
     "theater": "AMC Empire"
   },
@@ -259,19 +260,19 @@
   },
   {
     "title": "Rental Family",
-    "notes": "In-person Q&A with Brendan Fraser & Mari Yamamoto",
+    "notes": "Q&A with actors Brendan Fraser & Mari Yamamoto",
     "date": "2025-11-21",
     "theater": "AMC Lincoln Square"
   },
   {
     "title": "The Running Man",
-    "notes": "Edgar Wright In-Person Q&A",
+    "notes": "Q&A with director",
     "date": "2025-11-13",
     "theater": "AMC Lincoln Square"
   },
   {
     "title": "Sentimental Value",
-    "notes": "Q&A with director Joachim Trier and cast",
+    "notes": "Q&A with director and cast",
     "date": "2025-11-08",
     "theater": "AMC Lincoln Square"
   },
@@ -281,9 +282,34 @@
     "theater": "AMC Lincoln Square"
   },
   {
+    "title": "The Smashing Machine",
+    "notes": "Introduction by director",
+    "date": "2025-10-03",
+    "theater": "AMC Lincoln"
+  },
+  {
     "title": "Pillion",
+    "notes": "Q&A with director and cast",
     "date": "2025-10-01",
     "theater": "Alice Tully Hall",
-    "festival": "63rd NYFF"
+    "festival": "63rd New York Film Festival"
+  },
+  {
+    "title": "Eddington",
+    "notes": "Q&A with director",
+    "date": "2025-07-25",
+    "theater": "AMC Lincoln"
+  },
+  {
+    "title": "One to One",
+    "notes": "Q&A with directors",
+    "date": "2025-04-11",
+    "theater": "AMC Lincoln"
+  },
+  {
+    "title": "The Brutalist",
+    "notes": "Q&A with actor Adrien Brody",
+    "date": "2024-12-20",
+    "theater": "AMC Lincoln"
   }
 ]
