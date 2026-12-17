@@ -103,9 +103,7 @@
 }
 
 .annotationLink {
-  font-style: italic;
-  
-
+  font-style: normal; /* the [link text] in a title's annotation (e.g. "Community Blog") isn't italicized */
 }
 
 .annotationLink:hover {
