@@ -469,8 +469,7 @@
   }
 
   .entry {
-    line-height: 1.3;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .byline,
@@ -481,5 +480,22 @@
   /* no month column on a phone: films are a plain list, like books */
   .date {
     display: none;
+  }
+}
+
+/* Phones: 3 posters across (~105px each) is too small, so go to 2 across. The tile grid has 4 cells here, so a big
+   poster (3 cells) would leave a 1-cell hole nothing can fill; on a phone big posters are the same size as the rest. */
+@media (max-width: 560px) {
+  .posterGrid.mosaic {
+    --cols: 4;
+  }
+
+  .mosaic .posterBig {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .posterGrid.books {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
