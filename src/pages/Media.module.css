@@ -416,21 +416,7 @@
     display: block; /* intro stacks above the tabs and gallery */
   }
 
-  /* on a phone the categories and years don't fit side by side, so they stack again */
-  .tabBar {
-    grid-template-columns: 1fr;
-  }
-
-  .tabBar .yearTabs,
-  .tabBar .categoryTabs,
-  .categoryRow > :not(nav) {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .tabBar .yearTabs {
-    order: -1;
-  }
+  /* the tab bar keeps its desktop layout on a phone: years on top, then the categories with the view icons at the right of the same line */
 
   .intro {
     position: static;
@@ -448,19 +434,24 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .yearTabs .yearTabActive,
-  .yearTabs .yearTabActive:hover {
-    font-size: var(--text-lg);
+  /* Phone type scale, largest to smallest: selected year 2.25rem, selected category 1.5rem, other years and categories
+     1.125rem, entry titles at body size, bylines 0.875rem */
+  .yearTabs .yearTab {
+    font-size: 1.125rem;
   }
 
-  /* the year drops to text-lg here, so the selected category steps down below it */
+  .yearTabs .yearTabActive,
+  .yearTabs .yearTabActive:hover {
+    font-size: 2.25rem;
+  }
+
   .tabBar .categoryTabs .yearTab {
-    font-size: 1rem;
+    font-size: 1.125rem;
   }
 
   .tabBar .categoryTabs .yearTabActive,
   .tabBar .categoryTabs .yearTabActive:hover {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
   }
 
   /* Same hierarchy as the Writing page: two classes beat the composed typography class (headingSub is 1.8rem) */
@@ -478,7 +469,13 @@
   }
 
   .entry {
-    margin-bottom: 10px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .byline,
+  .filmSecond {
+    font-size: 0.875rem;
   }
 
   /* no month column on a phone: films are a plain list, like books */
