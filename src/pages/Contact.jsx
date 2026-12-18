@@ -16,8 +16,11 @@ export default function Contact() {
         If you’re in NYC and want to chat, let's grab a coffee. If you prefer the virtual realm, book some time on my <a href="https://calendar.app.google/LgDoohMegwTQqQ3F9" target="_blank" rel="noreferrer">Google Calendar</a>.
         </p>
       <p className={styles.contactText}>
-        <a href="mailto:atmikapai13@gmail.com">atmikapai13 [at] gmail [.] com</a>
         <br></br>
+        
+        <a href="mailto:atmikapai13@gmail.com">atmikapai13@gmail.com</a>
+        <br></br>
+        
          <a href="https://www.linkedin.com/in/atmikapai/" target="_blank" rel="noreferrer">LinkedIn</a>
       
       <br></br>
@@ -26,7 +29,7 @@ export default function Contact() {
       
         <a href="https://github.com/atmikapai13" target="_blank" rel="noreferrer">Github</a>
       <br></br>
-       <br></br>
+     
        <a href="https://open.spotify.com/user/31dcr5jiqh7jasnjs6rulusj6oum" target="_blank" rel="noreferrer">Spotify</a>
       <br></br>
 

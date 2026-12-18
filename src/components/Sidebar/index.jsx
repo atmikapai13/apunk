@@ -24,8 +24,8 @@ export default function Sidebar({ active }) {
         <nav className={styles.nav}>
           <Link to="/projects-grid" onClick={close} className={`${styles.navLink} ${active === 'projects' ? styles.navActive : ''}`}>Portfolio</Link>
           <Link to="/writing" onClick={close} className={`${styles.navLink} ${active === 'writing' ? styles.navActive : ''}`}>Writing</Link>
-          {/* Media is a sub-page of Writing, so its link only shows while you're on the Media page itself */}
-          {active === 'media' && (
+          {/* Media is a sub-page of Writing, so its link shows while you're on Writing or Media */}
+          {(active === 'writing' || active === 'media') && (
             <Link to="/media" onClick={close} className={`${styles.navLink} ${styles.navSub} ${active === 'media' ? styles.navActive : ''}`}>Media</Link>
           )}
           <Link to="/contact" onClick={close} className={`${styles.navLink} ${active === 'contact' ? styles.navActive : ''}`}>Contact</Link>
