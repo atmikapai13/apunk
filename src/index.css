@@ -30,14 +30,20 @@
   --text-xl: 1.8rem;
   --text-headline: 3rem;     /* page and section titles */
 
-  /* Hover/selected states italicize instead of tilting; --tilt stays 0 so the leftover skewX(var(--tilt)) rules do nothing. */
-  --tilt: 0deg;
+  /* Smaller desktop windows are scaled down, like one step of browser zoom-out. 1 on phones and wide screens. */
+  --zoom: 1;
 
   /* Line heights */
   --leading-tight: 1.1;      /* headings */
   --leading-normal: 1.25;    /* compact text, lists, UI */
   --leading-loose: 1.5;      /* comfortable reading */
   --leading-prose: 1.6;      /* page default and long prose */
+}
+
+@media (min-width: 901px) and (max-width: 1439px) {
+  :root {
+    --zoom: 0.9;
+  }
 }
 
 body {

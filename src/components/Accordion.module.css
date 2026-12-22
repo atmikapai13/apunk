@@ -5,9 +5,8 @@
 
 /* The heading reads as ordinary body text: same size and line spacing as the Home intro paragraphs */
 .heading {
+  composes: bodyText from '../styles/typography.module.css';
   margin: 0;
-  font-size: var(--text-body);
-  line-height: var(--leading-normal);
 }
 
 .body {
@@ -36,8 +35,6 @@
   color: var(--link);
   font-weight: 600;
   font-style: italic;
-  transform: skewX(var(--tilt));
-  transform-origin: left center;
 }
 
 .label {
@@ -56,11 +53,4 @@
 
 .icon {
   flex-shrink: 0;
-}
-
-/* matches the intro paragraphs on small screens */
-@media (max-width: 900px) {
-  .heading {
-    line-height: var(--leading-loose);
-  }
 }

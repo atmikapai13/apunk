@@ -1,0 +1,14 @@
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.link {
+  display: flex;
+  color: var(--muted-text);
+}
+
+.link:hover {
+  color: var(--link);
+}

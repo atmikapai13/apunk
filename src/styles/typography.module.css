@@ -29,3 +29,16 @@
   text-transform: uppercase;
   letter-spacing: -0.03em;
 }
+
+/* Body text: paragraphs and running copy. Line spacing is compact on desktop and opens up on small screens.
+   Body-text blocks compose this, so changing it here changes them all. */
+.bodyText {
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+}
+
+@media (max-width: 900px) {
+  .bodyText {
+    line-height: var(--leading-loose);
+  }
+}

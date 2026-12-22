@@ -1,12 +1,12 @@
 .main {
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
   margin: -25px 0;
 }
 
 .sticky {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: calc(100vh / var(--zoom));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -48,33 +48,24 @@
 }
 
 .tag {
-  font-family: var(--mono);
-  color: var(--muted-text);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  margin: 0px 0 0px;
-  text-transform: uppercase;
+  composes: tag from './projectText.module.css';
+  margin: 0;
 }
 
 .title {
-  font-family: var(--font-family-headline);
-  font-size: var(--text-headline);
-  font-weight: var(--font-weight-headline);
-  letter-spacing: var(--letter-spacing-headline);
-  color: var(--text);
-  margin: 0;
-  line-height: var(--leading-tight);
-  display: flex;
-  align-items: center;
+  composes: title from './projectText.module.css';
   transition: color 0.15s;
 }
 
+/* two classes so these beat the shared heading styles whatever order the stylesheets load in */
+.titleLink .title {
+  margin: 0;
+  line-height: var(--leading-tight);
+}
+
 .description {
-  font-size: var(--text-md);
-  color: #474747;
+  composes: description from './projectText.module.css';
   margin: 0 0 25px;
-  line-height: var(--leading-loose);
 }
 
 .mediaWrap {

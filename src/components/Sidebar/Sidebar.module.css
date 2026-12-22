@@ -37,19 +37,12 @@
   padding-left: 12px;
 }
 
-/* Hovering a link italicizes it; the current page is blue and bold but upright */
+/* Hovered and current-page links are blue and bold, upright (font-style overrides the site-wide italic hover) */
 .navLink:hover,
 .navActive,
 .navActive:hover {
   color: var(--link);
   font-weight: 700;
-  font-style: italic;
-  transform: skewX(var(--tilt));
-  transform-origin: left center;
-}
-
-.navActive,
-.navActive:hover {
   font-style: normal;
 }
 

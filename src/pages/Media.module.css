@@ -1,6 +1,6 @@
 .center {
   max-width: calc(190px + 48px + 800px); /* intro column + gap + gallery; fits beside the sidebar in the 1300px shell */
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
 }
 
 /* Two columns: a narrow intro note on the left, the tabs and gallery on the right */
@@ -17,10 +17,9 @@
 
 /* The intro stays pinned beside the gallery as the page scrolls */
 .intro {
+  composes: bodyText from '../styles/typography.module.css';
   position: sticky;
   top: 25px;
-  font-size: var(--text-body);
-  line-height: var(--leading-normal);
 }
 
 .intro p {
@@ -148,15 +147,6 @@
   }
 }
 
-.groupHeading {
-  composes: headingSub from '../styles/typography.module.css';
-}
-
-/* a gap between each heading (Films, Books, Articles) and its list; two classes beat headingSub's -5px bottom margin */
-.group .groupHeading {
-  margin-bottom: 8px;
-}
-
 .list {
   list-style: none;
   padding-left: 0;
@@ -253,7 +243,7 @@
 }
 
 .viewButton:hover {
-  color: #666;
+  color: var(--muted);
   background: #f0f0f0;
 }
 
@@ -454,18 +444,8 @@
     font-size: 1.5rem;
   }
 
-  /* Same hierarchy as the Writing page: two classes beat the composed typography class (headingSub is 1.8rem) */
-  .group .groupHeading {
-    font-size: calc(var(--text-reading) + 2px);
-    margin: 24px 0 8px;
-  }
-
   .intro {
     padding-bottom: 12px;
-  }
-
-  .intro p {
-    line-height: var(--leading-loose);
   }
 
   .entry {

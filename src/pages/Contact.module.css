@@ -10,26 +10,20 @@
   flex: 0 1 var(--content-width);
 }
 
-/* Local Guides badge in the top right of the page; wraps below the text if there isn't room beside it */
-.badge {
-  display: block;
-  margin-left: auto;
-  margin-right: -5px; /* with the clip below, the card's right edge lines up with the right edge of the page */
-  /* the badge image has 5px of empty space above its card; pull it up so the card's top edge lines up with the top of
-     the capitals in the first line of body text (measured from a screenshot: -1px left it ~1px low) */
-  margin-top: -2px;
+/* Social icons in a row under the badge */
+.socials {
+  margin-top: 24px;
 }
 
-/* The badge is a remote SVG, so its drop shadow can't be turned off from here. The card is a 340x120 rounded rect
-   (12px corners) inset 5px in the 350x130 image; clipping the image to the card cuts the shadow away. */
-.badge img {
-  clip-path: inset(4.5px round 12.5px);
+/* Local Guides badge, left-aligned under the text. The image is drawn by scripts/fetch-badge.cjs. */
+.badge {
+  display: block;
+  width: 300px; /* the image is drawn at 350 x 130 and scales down with this */
 }
 
 .contactText {
-  font-size: var(--text-body);
+  composes: bodyText from '../styles/typography.module.css';
   max-width: var(--content-width);
-  line-height: var(--leading-normal);
   margin: 0 0 10px 0;
 }
 
@@ -38,6 +32,7 @@
 }
 
 @media (max-width: 900px) {
+
   /* the Local Guides badge is desktop only */
   .badge {
     display: none;
@@ -53,9 +48,5 @@
     width: 60%;
     display: block;
     border-radius: 2px;
-  }
-
-  .contactText {
-    line-height: var(--leading-loose);
   }
 }

@@ -89,7 +89,7 @@ export default function WarpName() {
         fontFamily='"Space Mono", monospace'
         fontWeight="700"
         fontSize={fontSize}
-        fill={active ? '#0000EE' : '#111'}
+        fill={active ? 'var(--link)' : 'var(--text)'}
         x="0"
         y={y}
         // on hover the name leans right like italics (a skewX with a negative angle; the name is SVG, so font-style doesn't apply)

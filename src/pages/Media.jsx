@@ -100,9 +100,9 @@ function Entry({ date, showDate = true, children }) {
 // over a tile shows that film's poster and the tiles touching it, and everything else stays blank. Posters stay
 // revealed once they've been shown, so the page fills in wherever the cursor has been. "Touching" is geometric
 // (tiles whose boxes meet or overlap the hovered one's, corners included), so it works with the mixed tile sizes.
-// Only moving the cursor reveals: scrolling past a still cursor doesn't. On touch screens there is no hover, so posters
-// reveal as they scroll into view instead (and stay revealed). With `scrollOnly` (Books) that scroll reveal is all there
-// is: a hover device just shows every poster.
+// Scrolling reveals too: once the page has been scrolled, posters uncover as they come into view. On touch screens there
+// is no hover, so that scroll reveal starts straight away. With `scrollOnly` (Books) it is all there is: a hover device just
+// shows every poster.
 function RevealGrid({ items, gridClass, renderTile, scrollOnly = false }) {
   const listRef = useRef(null)
   const lastPointer = useRef(null) // where the cursor was at the last pointer event
@@ -111,6 +111,7 @@ function RevealGrid({ items, gridClass, renderTile, scrollOnly = false }) {
   // Touch screens have no hover, so there posters reveal as they scroll into view instead
   const [touch] = useState(() => window.matchMedia('(hover: none)').matches)
   const [seen, setSeen] = useState(() => new Set())
+  const [scrolled, setScrolled] = useState(false) // a hover device keeps its blank slate until the first scroll
 
   // returns the same Set when nothing is new, so moving within a tile doesn't re-render
   const visit = useCallback(i => setVisited(prev => (prev.has(i) ? prev : new Set(prev).add(i))), [])
@@ -140,7 +141,14 @@ function RevealGrid({ items, gridClass, renderTile, scrollOnly = false }) {
   }, [visited, items, scrollOnly])
 
   useEffect(() => {
-    if (!touch) return
+    if (touch || scrollOnly) return
+    const onScroll = () => { if (window.scrollY > 0) setScrolled(true) } // switching tabs jumps to the top, which doesn't count
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [touch, scrollOnly])
+
+  useEffect(() => {
+    if (!touch && (scrollOnly || !scrolled)) return
     const tiles = [...listRef.current.children]
     const observer = new IntersectionObserver(entries => {
       const now = entries.filter(e => e.isIntersecting).map(e => tiles.indexOf(e.target))
@@ -150,7 +158,7 @@ function RevealGrid({ items, gridClass, renderTile, scrollOnly = false }) {
     }, { threshold: 0.2 }) // a poster reveals once a fifth of it is on screen, and stays revealed
     tiles.forEach(t => observer.observe(t))
     return () => observer.disconnect()
-  }, [touch, items])
+  }, [touch, scrollOnly, scrolled, items])
 
   const indexAt = (x, y) => {
     const tile = document.elementFromPoint(x, y)?.closest('li')
@@ -165,7 +173,7 @@ function RevealGrid({ items, gridClass, renderTile, scrollOnly = false }) {
         onPointerMove={e => {
           if (scrollOnly || e.pointerType === 'touch') return
           // Only a real cursor movement counts. Scrolling slides tiles under a still cursor, and browsers may fire a
-          // pointer event afterwards at the same position; ignoring those keeps scrolling from revealing anything.
+          // pointer event afterwards at the same position; ignoring those (scroll reveal is handled by the observer above).
           const last = lastPointer.current
           lastPointer.current = { x: e.clientX, y: e.clientY }
           if (last && last.x === e.clientX && last.y === e.clientY) return
@@ -174,7 +182,7 @@ function RevealGrid({ items, gridClass, renderTile, scrollOnly = false }) {
         }}
         onPointerLeave={() => { lastPointer.current = null }}
       >
-        {items.map((item, i) => renderTile(item, (touch ? seen : revealed).has(i) ? styles.revealed : '', () => visit(i)))}
+        {items.map((item, i) => renderTile(item, seen.has(i) || (!touch && revealed.has(i)) ? styles.revealed : '', () => visit(i)))}
       </ul>
     </div>
   )

@@ -35,13 +35,19 @@ const PROJECTS = PROJECTS_DATA.map(p => ({
 }))
 
 
+// Mouse coordinates are in screen pixels, so undo the page zoom before using them as CSS positions
+function localPos(e, rect) {
+  const zoom = e.currentTarget.currentCSSZoom || 1
+  return { x: (e.clientX - rect.left) / zoom, y: (e.clientY - rect.top) / zoom }
+}
+
 function ProjectCard({ title, description, tag, href, media }) {
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [hovered, setHovered] = useState(false)
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
-    setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+    setPos(localPos(e, rect))
   }
 
   return (
@@ -53,7 +59,7 @@ function ProjectCard({ title, description, tag, href, media }) {
       onMouseMove={handleMouseMove}
       onMouseEnter={(e) => {
         const rect = e.currentTarget.getBoundingClientRect()
-        setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+        setPos(localPos(e, rect))
         setHovered(true)
         if (media) document.body.classList.add('media-hover')
       }}

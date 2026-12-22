@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 531" preserveAspectRatio="none">
+  <!-- after Mondrian's Composition with Red, Blue and Yellow, in the site's blue, black and white -->
+  <rect width="540" height="531" fill="#111111"/>
+  <rect x="24" y="24" width="128" height="104" fill="#f8fbfd"/>
+  <rect x="24" y="156" width="128" height="40" fill="#f8fbfd"/>
+  <rect x="182" y="24" width="190" height="172" fill="#f8fbfd"/>
+  <rect x="402" y="24" width="114" height="172" fill="#0000EE"/>
+  <rect x="24" y="226" width="348" height="281" fill="#0000EE"/>
+  <rect x="402" y="226" width="114" height="104" fill="#f8fbfd"/>
+  <rect x="402" y="370" width="114" height="137" fill="#f8fbfd"/>
+</svg>

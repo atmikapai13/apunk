@@ -11,7 +11,7 @@
 
 .portrait {
   position: relative;
-  width: 45%;
+  width: 40%;
 }
 
 .photo {
@@ -38,12 +38,11 @@
 }
 
 .bio {
+  composes: bodyText from '../styles/typography.module.css';
   margin-top: 6px;
 }
 
 .bio p {
-  font-size: var(--text-body);
-  line-height: var(--leading-normal);
   margin: 0 0 14px;
 }
 
@@ -51,35 +50,6 @@
 /* Slightly heavier than the paragraphs below; `.bio p` sets its own styles, hence the extra specificity */
 .bio p.welcome {
   font-weight: 500;
-}
-
-.ongoingList {
-  position: relative;
-}
-
-.projectItem {
-  margin: 0;
-}
-
-.projectItem a {
-  font-size: var(--text-body);
-  color: var(--text);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  line-height: var(--leading-loose);
-}
-
-.projectItem a:hover {
-  color: var(--link);
-  font-weight: 600;
-}
-
-.projectContent {
-  display: flex;
-  align-items: center;
-  gap: 4px;
 }
 
 
@@ -105,7 +75,7 @@
 .influence {
   font-family: var(--mono);
   font-size: var(--text-xs);
-  color: #bbb;
+  color: var(--faint-text);
   margin: 0 0 2px;
   line-height: var(--leading-prose);
   text-align: right;
@@ -116,11 +86,11 @@
 }
 
 .influence a {
-  color: #bbb;
+  color: var(--faint-text);
 }
 
 .influence a:hover {
-  color: #0000EE;
+  color: var(--link);
   font-weight: 700;
 }
 
@@ -135,7 +105,7 @@
   }
 
   .portrait {
-    width: 65%;
+    width: 55%;
   }
 
   /* the eye link works on a phone too; a finger needs a bigger target than a cursor, so it's wider here */
@@ -158,15 +128,6 @@
     text-align: left;
   }
 
-  .bio p {
-    font-size: var(--text-body);
-    line-height: var(--leading-loose);
-  }
-
-  .projectItem a {
-    font-size: var(--text-body);
-    line-height: var(--leading-loose);
-  }
 }
 
 /* the collapsible sections under the intro: My calendar, then Recent works */
@@ -184,9 +145,6 @@
   color: var(--link);
   font-weight: 600;
   font-style: italic;
-  display: inline-block; /* a skew needs a box */
-  transform: skewX(var(--tilt));
-  transform-origin: left center;
 }
 
 @media (max-width: 900px), (pointer: coarse) {

@@ -1,15 +1,8 @@
 /* The collapsible "My calendar" section on Home */
 .calendar {
-  font-size: var(--text-body);
+  composes: bodyText from '../styles/typography.module.css';
   max-width: var(--content-width);
-  line-height: var(--leading-normal);
   margin: 0;
-}
-
-@media (max-width: 900px) {
-  .calendar {
-    line-height: var(--leading-loose);
-  }
 }
 
 /* the 6px bottom mirrors the accordion body's 6px top, so the open calendar sits evenly above the next heading */
