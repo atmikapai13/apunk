@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import LinkArrow from './LinkArrow'
 import Accordion from './Accordion'
 import events from '../data/events.json'
 import styles from './EventsCalendar.module.css'
@@ -60,7 +60,7 @@ export default function EventsCalendar() {
                 {e.url ? (
                   <a href={e.url} target="_blank" rel="noreferrer">
                     {e.title}
-                    <ArrowUpRight size={14} strokeWidth={2.1} className={styles.eventArrow} />
+                    <LinkArrow className={styles.eventArrow} />
                   </a>
                 ) : e.title}
                 {e.note && <span className={styles.eventNote}>{e.note}</span>}

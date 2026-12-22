@@ -9,6 +9,7 @@
   height: 0;
   display: flex;
   justify-content: flex-end;
+  align-items: flex-start;
   z-index: 20;
 }
 
@@ -35,7 +36,7 @@
   text-decoration: none;
   color: var(--text);
   position: relative;
-  padding: 120px 32px;
+  padding: 120px 0;
   background: var(--bg);
 }
 
@@ -99,10 +100,28 @@
 }
 
 .tag {
+  display: block;
+  font-family: var(--mono);
   font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 19.2px;
   color: var(--muted-text);
+}
+
+/* Desktop: match carousel text rhythm so nothing shifts between views */
+@media (min-width: 901px) {
+  .title {
+    margin-bottom: 0;
+  }
+
+  .description {
+    font-size: var(--text-md);
+    line-height: var(--leading-loose);
+    color: #474747;
+    margin: 0 0 16px;
+  }
 }
 
 .card:hover .cardContent {

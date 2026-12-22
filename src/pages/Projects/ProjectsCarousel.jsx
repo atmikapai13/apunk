@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import LinkArrow from '../../components/LinkArrow'
 import styles from './ProjectsCarousel.module.css'
 import ViewToggle from '../../components/ViewToggle'
 import PROJECTS_DATA from '../../data/projects.json'
@@ -120,7 +120,7 @@ export default function Projects2() {
             >
               <h1 className={styles.title}>
                 {activeProject.title.toUpperCase()}
-                <ArrowUpRight size={40} strokeWidth={1.4} className={styles.titleArrow} />
+                <LinkArrow className={styles.titleArrow} />
               </h1>
             </a>
             <p className={styles.description}>{activeProject.description}</p>

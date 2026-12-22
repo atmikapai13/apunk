@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import LinkArrow from '../../components/LinkArrow'
 import styles from './ProjectsGrid.module.css'
 import ViewToggle from '../../components/ViewToggle'
 import MobileHeader from '../../components/MobileHeader'
@@ -75,7 +75,7 @@ function ProjectCard({ title, description, tag, href, media }) {
         <span className={styles.tag}>{tag}</span>
         <h2 className={styles.title}>
           {title.toUpperCase()}
-          <ArrowUpRight size={26} strokeWidth={1.6} className={styles.arrow} />
+          <LinkArrow className={styles.arrow} />
         </h2>
         <p className={styles.description}>{description}</p>
       </div>

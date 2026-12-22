@@ -7,31 +7,11 @@ import covers from '../data/covers.json'
 import books from '../data/books.json'
 import articles from '../data/articles.json'
 import styles from './Media.module.css'
+import { GridIcon, ListIcon } from '../components/ViewIcons'
 
-
-// Finder-style view icons: outlined 2x2 squares for posters, bullets with lines for the list
-function PostersIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-      <rect x="1.7" y="1.7" width="4.8" height="4.8" rx="1.3" />
-      <rect x="9.5" y="1.7" width="4.8" height="4.8" rx="1.3" />
-      <rect x="1.7" y="9.5" width="4.8" height="4.8" rx="1.3" />
-      <rect x="9.5" y="9.5" width="4.8" height="4.8" rx="1.3" />
-    </svg>
-  )
-}
-
-function ListIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M5.6 3.2h8.6M5.6 8h8.6M5.6 12.8h8.6" />
-      <path d="M1.8 3.2h.1M1.8 8h.1M1.8 12.8h.1" strokeWidth="2" />
-    </svg>
-  )
-}
 
 const VIEWS = {
-  posters: ['Poster view', PostersIcon],
+  posters: ['Poster view', GridIcon],
   list: ['List view', ListIcon],
 }
 

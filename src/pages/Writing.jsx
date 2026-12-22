@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import LinkArrow from '../components/LinkArrow'
 import styles from './Writing.module.css'
 import MobileHeader from '../components/MobileHeader'
 import { writings as WRITINGS_DATA } from '../data/writings.json'
@@ -101,9 +101,7 @@ function CategoryNode({ node, depth }) {
                     className={linkClass}
                     onClick={() => markVisited(w.slug)}
                   >
-                    <ArrowUpRight
-                      size={14}
-                      strokeWidth={2.1}
+                    <LinkArrow
                       className={`${styles.categoryArrow} ${isWhitePapers ? styles.whitePaperArrow : ''}`}
                     />
                     {main}
@@ -142,7 +140,7 @@ function Article({ article }) {
         <h2 className={styles.articleTitle}>
           {article.source
             ? <a href={article.source} target="_blank" rel="noreferrer" className={styles.articleTitleLink}>
-                <ArrowUpRight size={26} strokeWidth={1.6} className={styles.articleArrow} />
+                <LinkArrow className={styles.articleArrow} />
                 {main}
               </a>
             : main}
