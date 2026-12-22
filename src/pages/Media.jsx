@@ -225,7 +225,7 @@ export default function Media() {
           I've given my <a href="https://instinct.com/" target="_blank" rel="noreferrer">Instinct agent</a> access to my <a href="https://www.nypl.org/" target="_blank" rel="noreferrer">New York Public Library</a>, <a href="https://www.bklynlibrary.org/" target="_blank" rel="noreferrer">Brooklyn Public Library</a>, and <a href="https://www.amctheatres.com/amcstubs/a-list" target="_blank" rel="noreferrer">AMC A-List</a> accounts. I occasionally share news clippings or articles with it, as well.
           </p>
           <p>
-          Each month, my agent collates my activity and keeps a running log:
+          Each month, my agent collates my media consumption and keeps a running log:
           </p>
           
         
