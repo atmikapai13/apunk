@@ -1,15 +1,22 @@
 [
   {
     "title": "NYC Eats",
-    "description": "An agentic restaurant concierge aka MapGPT before Google Maps shipped Ask Maps feature",
+    "description": "An agentic restaurant concierge aka MapGPT before Google Maps' Ask Maps feature",
     "tag": "STARTUP",
     "href": "https://nyceats.live/spring2026/",
     "video": "https://www.youtube.com/embed/FC0GpE9Q4-U",
     "mediaKey": "nycEats"
   },
   {
+    "title": "Rolodex",
+    "description": "A personal log of the history I read about and the new words or aphorisms I learned along the way, built because I have no sense of time or place",
+    "tag": "PRODUCTIVITY",
+    "href": "https://atmikapai.dev/rolodex/#/new",
+    "mediaKey": "rolodex"
+  },
+  {
     "title": "AI Builtout Atlas",
-    "description": "A map of emerging physical AI infrastructure and corresponding emerging job profiles (think: technicians, engineers, data center managers)",
+    "description": "A map of forecasted data centers and emerging emerging job profiles (think: technicians, engineers, data center managers)",
     "tag": "STARTUP",
     "href": "https://julius-spatial-analysis-211818491660.us-central1.run.app/",
     "mediaKey": "juliusAIAtlas",
@@ -32,7 +39,7 @@
   },
   {
     "title": "Agent-Mon",
-    "description": " Won 2nd of 20 teams @ Anthropic x Betaworks Interfaces Hackathon for a gamified, Pokemon-inspired experience, helping children and older adults engage with and learn about agents",
+    "description": "Team won 2nd place at Anthropic x Betaworks Interfaces Hackathon for a gamified, Pokemon-inspired experience, helping children learn about AI agents",
     "tag": "HACKATHON",
     "href": "https://www.youtube.com/watch?v=SuLVQHYvHoA&t=3s",
     "video": "https://www.youtube.com/embed/SuLVQHYvHoA",
@@ -53,7 +60,8 @@
     "tag": "GEOSPATIAL",
     "href": "https://atmikapai.dev/nycraces/",
     "mediaKey": "nycraces",
-    "thumbnailKey": "nycraces"
+    "thumbnailKey": "nycraces",
+    "carouselOnly": true
   },
   
   {

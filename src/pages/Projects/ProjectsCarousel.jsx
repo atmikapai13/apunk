@@ -3,6 +3,7 @@ import LinkArrow from '../../components/LinkArrow'
 import styles from './ProjectsCarousel.module.css'
 import ViewToggle from '../../components/ViewToggle'
 import PROJECTS_DATA from '../../data/projects.json'
+import rolodexGif from '../../assets/projects/rolodex.gif'
 import nycEatsGif from '../../assets/projects/nyceats.gif'
 import nycAlgoMatcherGif from '../../assets/projects/nyc-algomatcher.gif'
 import peripheryCenterGif from '../../assets/projects/periphery-center.gif'
@@ -15,6 +16,7 @@ import textmenotLongGif from '../../assets/projects/textmenot-long.gif'
 import nycracesGif from '../../assets/projects/nycraces.gif'
 
 const MEDIA = {
+  rolodex: rolodexGif,
   peripheryCenter: peripheryCenterGif,
   nycEats: nycEatsGif,
   keepingItUrban: keepingItUrbanGif,

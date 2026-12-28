@@ -4,6 +4,7 @@ import styles from './ProjectsGrid.module.css'
 import ViewToggle from '../../components/ViewToggle'
 import MobileHeader from '../../components/MobileHeader'
 import PROJECTS_DATA from '../../data/projects.json'
+import rolodexGif from '../../assets/projects/rolodex.gif'
 import nycEatsGif from '../../assets/projects/nyceats.gif'
 import nycAlgoMatcherGif from '../../assets/projects/nyc-algomatcher.gif'
 import peripheryCenterGif from '../../assets/projects/periphery-center.gif'
@@ -13,9 +14,9 @@ import agentMonPng from '../../assets/projects/agent-mon.png'
 import algoMatcherPng from '../../assets/projects/algo-matcher.png'
 import juliusAIAtlasGif from '../../assets/projects/juliusAIAtlas.gif'
 import textmenotGif from '../../assets/projects/textmenot.gif'
-import nycracesGif from '../../assets/projects/nycraces.gif'
 
 const MEDIA = {
+  rolodex: rolodexGif,
   peripheryCenter: peripheryCenterGif,
   nycEats: nycEatsGif,
   keepingItUrban: keepingItUrbanGif,
@@ -25,10 +26,9 @@ const MEDIA = {
   algoMatcher: algoMatcherPng,
   juliusAIAtlas: juliusAIAtlasGif,
   textmenot: textmenotGif,
-  nycraces: nycracesGif,
 }
 
-const PROJECTS = PROJECTS_DATA.map(p => ({
+const PROJECTS = PROJECTS_DATA.filter(p => !p.carouselOnly).map(p => ({
   ...p,
   media: MEDIA[p.mediaKey],
   thumbnail: MEDIA[p.thumbnailKey || p.mediaKey],
