@@ -13,7 +13,7 @@ import agentMonGif from '../../assets/projects/agent-mon.gif'
 import agentMonPng from '../../assets/projects/agent-mon.png'
 import algoMatcherPng from '../../assets/projects/algo-matcher.png'
 import juliusAIAtlasGif from '../../assets/projects/juliusAIAtlas.gif'
-import textmenotGif from '../../assets/projects/textmenot.gif'
+import dailyBriefGif from '../../assets/projects/dailybrief-district4.gif'
 
 const MEDIA = {
   rolodex: rolodexGif,
@@ -25,7 +25,7 @@ const MEDIA = {
   nycAlgoMatcher: nycAlgoMatcherGif,
   algoMatcher: algoMatcherPng,
   juliusAIAtlas: juliusAIAtlasGif,
-  textmenot: textmenotGif,
+  dailyBrief: dailyBriefGif,
 }
 
 const PROJECTS = PROJECTS_DATA.filter(p => !p.carouselOnly).map(p => ({
@@ -81,7 +81,7 @@ function ProjectCard({ title, description, tag, href, media }) {
         <span className={styles.tag}>{tag}</span>
         <h2 className={styles.title}>
           {title.toUpperCase()}
-          <LinkArrow className={styles.arrow} />
+          {href && <LinkArrow className={styles.arrow} />}
         </h2>
         <p className={styles.description}>{description}</p>
       </div>

@@ -8,13 +8,6 @@
     "mediaKey": "nycEats"
   },
   {
-    "title": "Rolodex",
-    "description": "A personal log of the history I read about and the new words or aphorisms I learned along the way, built because I have no sense of time or place",
-    "tag": "PRODUCTIVITY",
-    "href": "https://atmikapai.dev/rolodex/#/new",
-    "mediaKey": "rolodex"
-  },
-  {
     "title": "AI Builtout Atlas",
     "description": "A map of forecasted data centers and emerging job profiles (think: technicians, engineers, data center managers)",
     "tag": "STARTUP",
@@ -24,18 +17,25 @@
     "video": "https://www.youtube.com/embed/RWPcA5XY3d4"
   },
   {
-    "title": "The Periphery Center",
-    "description": "A living culture lab focused on building community through the creative exploration of technology, space and ritual as a cultural medium",
-    "tag": "CREATIVE LABS",
-    "href": "https://peripherycenter.com/",
-    "mediaKey": "peripheryCenter"
-  },
-  {
     "title": "Keeping It Urban",
     "description": "A 200-person summit celebrating art, tech, culture that can only emerge from the density of people in NYC",
     "tag": "CREATIVE TECH SUMMIT",
     "href": "https://keepingiturban.com/",
     "mediaKey": "keepingItUrban"
+  },
+  {
+    "title": "Agentic Daily Brief for\nNYC District 4 Office",
+    "description": "An automated daily brief that ranks and summarizes 16 local news sources into a 5-am email and podcast tailored to Council Member Virginia Maloney’s office jurisdiction and needs", 
+    "tag": "CIVIC TECH",
+    "mediaKey": "dailyBrief",
+    "audioKey": "dailyBrief"
+  },
+  {
+    "title": "The Periphery Center",
+    "description": "A living culture lab focused on building community through the creative exploration of technology, space and ritual as a cultural medium",
+    "tag": "CREATIVE LABS",
+    "href": "https://peripherycenter.com/",
+    "mediaKey": "peripheryCenter"
   },
   {
     "title": "Agent-Mon",
@@ -55,6 +55,13 @@
     "thumbnailKey": "algoMatcher"
   },
   {
+    "title": "Rolodex",
+    "description": "A personal log of the history I read about and the new words or aphorisms I learned along the way, built because I have no sense of time or place",
+    "tag": "PRODUCTIVITY",
+    "href": "https://atmikapai.dev/rolodex/#/new",
+    "mediaKey": "rolodex"
+  },
+  {
     "title": "NYC Races",
     "description": "A local map of run clubs, marathons, Strava routes, and water stations, restrooms for NYC runners",
     "tag": "GEOSPATIAL",
@@ -63,13 +70,13 @@
     "thumbnailKey": "nycraces",
     "carouselOnly": true
   },
-  
   {
     "title": "Text Me Not",
     "description": "A silly app that analyses your Whatsapp transcripts and shares stats on your texting habits with your friend, lover, or partner",
     "tag": "CREATIVE TECH",
     "href": "https://atmikapai.dev/textmenot/",
     "mediaKey": "textmenot",
+    "carouselOnly": true,
     "thumbnailKey": "textmenot"
   }
 ]

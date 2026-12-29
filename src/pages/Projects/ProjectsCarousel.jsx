@@ -14,8 +14,15 @@ import agentMonPng from '../../assets/projects/agent-mon.png'
 import juliusAIAtlasGif from '../../assets/projects/juliusAIAtlas.gif'
 import textmenotLongGif from '../../assets/projects/textmenot-long.gif'
 import nycracesGif from '../../assets/projects/nycraces.gif'
+import dailyBriefGif from '../../assets/projects/dailybrief-district4.gif'
+import dailyBriefMp3 from '../../assets/projects/dailybrief-district4.mp3'
+
+const AUDIO = {
+  dailyBrief: dailyBriefMp3,
+}
 
 const MEDIA = {
+  dailyBrief: dailyBriefGif,
   rolodex: rolodexGif,
   peripheryCenter: peripheryCenterGif,
   nycEats: nycEatsGif,
@@ -32,6 +39,7 @@ const MEDIA = {
 const PROJECTS = PROJECTS_DATA.map(p => ({
   ...p,
   media: MEDIA[p.mediaKey],
+  audio: AUDIO[p.audioKey],
   thumbnail: MEDIA[p.thumbnailKey || p.mediaKey],
 }))
 
@@ -63,6 +71,45 @@ function StaticThumb({ src }) {
     img.src = src
   }, [src])
   return <canvas ref={canvasRef} className={styles.thumbCanvas} />
+}
+
+function PlayButton({ src }) {
+  const audioRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
+
+  // Browsers can refuse sound before the visitor has clicked or pressed a key; the button then stays on "play"
+  useEffect(() => {
+    const audio = audioRef.current
+    audio.play().catch(() => {})
+    return () => audio.pause()
+  }, [])
+
+  return (
+    <>
+      <audio
+        ref={audioRef}
+        src={src}
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        type="button"
+        className={styles.playButton}
+        aria-label={playing ? 'Pause audio' : 'Play audio'}
+        onClick={() => playing ? audioRef.current.pause() : audioRef.current.play()}
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <path d={playing ? 'M3 2h3v10H3zM8 2h3v10H8z' : 'M3 1.5v11l9-5.5z'} />
+        </svg>
+        {playing && (
+          <span className={styles.waves} aria-hidden="true">
+            <span /><span /><span /><span />
+          </span>
+        )}
+      </button>
+    </>
+  )
 }
 
 export default function Projects2() {
@@ -114,18 +161,26 @@ export default function Projects2() {
           <div className={styles.info}>
 
             <span className={styles.tag}>{activeProject.tag}</span>
-            <a
-              href={activeProject.href}
-              target="_blank"
-              rel="noreferrer"
-              className={styles.titleLink}
-            >
-              <h1 className={styles.title}>
-                {activeProject.title.toUpperCase()}
-                <LinkArrow className={styles.titleArrow} />
-              </h1>
-            </a>
+            {activeProject.href
+              ? <a
+                  href={activeProject.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.titleLink}
+                >
+                  <h1 className={styles.title}>
+                    {activeProject.title.toUpperCase()}
+                    <LinkArrow className={styles.titleArrow} />
+                  </h1>
+                </a>
+              : <div className={styles.titleStatic}>
+                  <h1 className={styles.title}>{activeProject.title.toUpperCase()}</h1>
+                </div>
+            }
             <p className={styles.description}>{activeProject.description}</p>
+            {activeProject.audio && (
+              <PlayButton key={activeProject.title} src={activeProject.audio} />
+            )}
             <div className={styles.mediaWrap}>
               {activeProject.video
                 ? <iframe

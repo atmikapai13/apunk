@@ -6,12 +6,15 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted-text);
+  display: block;
+  line-height: 19.2px;
 }
 
 .title {
   composes: headingSection from '../../styles/typography.module.css';
   display: flex;
   align-items: center;
+  white-space: pre-line; /* honors a line break written into a long title */
 }
 
 .description {

@@ -87,8 +87,6 @@
 
 .tag {
   composes: tag from './projectText.module.css';
-  display: block;
-  line-height: 19.2px;
 }
 
 /* Desktop: match carousel text rhythm so nothing shifts between views */

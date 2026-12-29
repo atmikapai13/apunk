@@ -27,7 +27,8 @@
   min-height: 0;
 }
 
-.titleLink {
+.titleLink,
+.titleStatic {
   display: inline-flex;
   align-items: baseline;
   text-decoration: none;
@@ -58,7 +59,8 @@
 }
 
 /* two classes so these beat the shared heading styles whatever order the stylesheets load in */
-.titleLink .title {
+.titleLink .title,
+.titleStatic .title {
   margin: 0;
   line-height: var(--leading-tight);
 }
@@ -66,6 +68,54 @@
 .description {
   composes: description from './projectText.module.css';
   margin: 0 0 25px;
+}
+
+.playButton {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin: -17px 0 -19px; /* takes no height, so it overlaps the media area */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 18px;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.playButton:hover {
+  background: #000;
+}
+
+.waves {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.waves span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+.waves span:nth-child(2) { animation-delay: -0.6s; }
+.waves span:nth-child(3) { animation-delay: -0.3s; }
+.waves span:nth-child(4) { animation-delay: -0.75s; }
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
 }
 
 .mediaWrap {
